@@ -214,11 +214,11 @@ ul, ol { margin: 0; padding: 0; }
   gap: 16px;
 }
 
-.brand { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .brand img { width: 40px; height: 40px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-text strong { font-size: 1.02rem; font-weight: 600; }
-.brand-text span { color: var(--muted); font-size: 0.78rem; }
+.brand-text strong { font-size: 1.02rem; font-weight: 600; white-space: nowrap; }
+.brand-text span { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
 
 .header-tools {
   display: flex;
@@ -828,7 +828,8 @@ ul, ol { margin: 0; padding: 0; }
 }
 .telemetry-detail { margin-top: 16px; }
 
-.workspace-grid, .learn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.workspace-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.learn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .workspace-card ul, .learn-card ul { list-style: none; display: grid; gap: 8px; }
 .workspace-card li, .learn-card li { padding-left: 16px; position: relative; }
 .workspace-card li::before, .learn-card li::before {
@@ -1081,6 +1082,11 @@ body.focus-mode .section { padding-top: 48px; padding-bottom: 48px; }
     transition: none;
   }
   .reveal, .js .reveal { opacity: 1; transform: none; }
+}
+
+@media (min-width: 1101px) and (max-width: 1580px) {
+  .header-inner { flex-wrap: wrap; padding: 8px 0 4px; }
+  .site-nav { flex: 1 0 100%; padding-bottom: 8px; }
 }
 
 @media (max-width: 1100px) {
@@ -1448,4 +1454,89 @@ body.focus-mode .section { padding-top: 48px; padding-bottom: 48px; }
 @media (max-width: 420px) {
   .hero-meta { grid-template-columns: 1fr; }
   .brand-text span { display: none; }
+}
+
+.feature-directory, .shortcut-board {
+  padding: 22px;
+  border-radius: 20px;
+}
+.feature-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.feature-toolbar input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--navy-950) 70%, transparent);
+  color: var(--text);
+  padding: 12px 14px;
+}
+#feature-count { color: var(--cyan); font-size: 0.78rem; white-space: nowrap; }
+.feature-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.feature-tab {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.feature-tab.is-active {
+  color: var(--text);
+  border-color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.feature-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--navy-950) 48%, transparent);
+  overflow: hidden;
+}
+.feature-card[hidden] { display: none; }
+.feature-card summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px;
+}
+.feature-card summary::-webkit-details-marker { display: none; }
+.feature-card h3 { margin: 6px 0 8px; font-size: 1.08rem; }
+.feature-card p, .feature-card li { color: var(--muted); }
+.feature-card .cap-id { margin: 0; }
+.feature-body { padding: 0 16px 16px; display: grid; gap: 10px; }
+.feature-body ul { list-style: none; display: grid; gap: 6px; }
+.feature-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.shortcut-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.shortcut-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--navy-950) 45%, transparent);
+}
+.shortcut-item strong { font-size: 0.92rem; }
+.shortcut-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.shortcut-keys kbd { min-width: 1.6em; text-align: center; }
+
+@media (max-width: 980px) {
+  .feature-grid, .shortcut-board, .learn-grid { grid-template-columns: 1fr; }
+  .feature-toolbar { flex-direction: column; align-items: stretch; }
 }

@@ -89,8 +89,10 @@
         <a href="#purpose">Purpose</a>
         <a href="#compare">Memory</a>
         <a href="#capabilities">Capabilities</a>
+        <a href="#features">Features</a>
         <a href="#explorer">Explorer</a>
         <a href="#workspace">Workspace</a>
+        <a href="#shortcuts">Shortcuts</a>
         <a href="#timemachine">Time Machine</a>
         <a href="#learning">Learning Lab</a>
         <a href="#platform">Platform</a>
@@ -109,14 +111,14 @@
         <h1 id="hero-title">The Windows IDE that never forgets your codebase.</h1>
         <p class="hero-credit">By Christopher Riley</p>
         <p class="hero-lead">
-          Persistent codebase memory is the defining objective. Local models run independently
-          through Ollama, while project intelligence, editing, testing, and telemetry stay on the machine.
+          Persistent codebase memory is the defining objective. Version 0.2.134 runs local models
+          <span class="mono">qwen3.5:9b-q4_K_M</span> and <span class="mono">gpt-oss:20b</span> independently, while HELIX, editing, testing, and telemetry stay on the machine.
         </p>
         <ul class="hero-meta" aria-label="Release facts">
           <li><span>Version</span><strong class="mono">v0.2.134</strong></li>
           <li><span>Status</span><strong>Active Development</strong></li>
           <li><span>Runtime</span><strong class="mono">.NET 8 / WPF</strong></li>
-          <li><span>Models</span><strong>Ollama local-first</strong></li>
+          <li><span>Models</span><strong class="mono">qwen3.5 · gpt-oss</strong></li>
         </ul>
       </div>
 
@@ -147,8 +149,8 @@
 <span class="c-k">recall</span> established standards
 <span class="c-c">// Memory Center holds the rule for the next edit</span>
 <span class="c-k">helix</span>.<span class="c-f">MapDependencies</span>(<span class="c-s">"Workspace.cs"</span>)
-<span class="c-k">ollama</span>.<span class="c-f">Generate</span>(prompt)
-<span class="c-c">// Local-first model call stays on the machine</span></code></pre>
+<span class="c-k">model</span> <span class="c-s">"qwen3.5:9b-q4_K_M"</span>
+<span class="c-c">// Local chat stays on the machine · Ctrl+Enter to send</span></code></pre>
               </div>
             </div>
             <div class="ide-pane" data-ide-view="memory" hidden>
@@ -168,8 +170,8 @@
           <div class="ide-statusbar">
             <span class="ide-live"><i></i> Memory Center</span>
             <span class="ide-live"><i></i> HELIX</span>
-            <span class="ide-live ide-live-red"><i></i> Ollama</span>
-            <span class="mono ide-keys">F8 split · F11 focus</span>
+            <span class="ide-live ide-live-red"><i></i> Local AI</span>
+            <span class="mono ide-keys">F8 split · F11 focus · Ctrl+Shift+P</span>
           </div>
           <p class="ide-caption">Showcase illustration of documented workspace surfaces, not a live product screenshot.</p>
         </div>
@@ -285,12 +287,12 @@
             <p class="cap-id mono">03 · Local AI</p>
           </div>
           <h3>Local-First &amp; Multi-Model AI</h3>
-          <p>Runs local models independently via Ollama — including Qwen, Llama, Granite, and DeepSeek families — alongside Council X, Council Relay, Model Lab, Mission Control, Proof Lab, Engineering Twin, and Project Time Machine.</p>
+          <p>Runs the 0.2.134 local models <span class="mono">qwen3.5:9b-q4_K_M</span> and <span class="mono">gpt-oss:20b</span> independently, alongside Council X, Council Relay, Quantum, Ghost, Model Lab, Mission Control, Overdrive, Proof Lab, Engineering Twin, and Project Time Machine.</p>
           <div class="relay-pulse" aria-hidden="true" data-relay>
-            <span>Qwen</span>
-            <span>Llama</span>
-            <span>Granite</span>
-            <span>DeepSeek</span>
+            <span>qwen3.5</span>
+            <span>gpt-oss</span>
+            <span>Council X</span>
+            <span>Relay</span>
           </div>
         </article>
         <article class="bento-card bento-workspace glass spotlight reveal">
@@ -354,6 +356,33 @@
           <h3>Built-In Learning Lab</h3>
           <p>Practical beginner projects built into the environment across Python, C#, and visual coding lessons.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="features" aria-labelledby="features-title">
+      <div class="section-head reveal">
+        <p class="kicker">Every System Inside Chris Coder</p>
+        <h2 id="features-title">A filterable directory of the 0.2.134 workspace.</h2>
+        <p class="section-lead">Search or filter real subsystems from the current build. Open a card for how it works, the controls it offers, and the shortcuts that reach it. This is a showcase directory, not a live product session.</p>
+      </div>
+      <div class="feature-directory glass reveal" data-feature-directory>
+        <div class="feature-toolbar">
+          <label class="sr-only" for="feature-search">Search features</label>
+          <input id="feature-search" type="search" placeholder="Search Memory Center, F8, Ghost, Auto Game…" autocomplete="off">
+          <p class="mono" id="feature-count">0 systems</p>
+        </div>
+        <div class="feature-tabs" role="tablist" aria-label="Feature categories">
+          <button class="feature-tab is-active" type="button" data-feature-cat="all" aria-selected="true">All</button>
+          <button class="feature-tab" type="button" data-feature-cat="memory" aria-selected="false">Memory &amp; Recall</button>
+          <button class="feature-tab" type="button" data-feature-cat="helix" aria-selected="false">HELIX Intelligence</button>
+          <button class="feature-tab" type="button" data-feature-cat="ai" aria-selected="false">Multi-Model AI</button>
+          <button class="feature-tab" type="button" data-feature-cat="editor" aria-selected="false">Editor &amp; Workspace</button>
+          <button class="feature-tab" type="button" data-feature-cat="languages" aria-selected="false">Languages &amp; Visual Builder</button>
+          <button class="feature-tab" type="button" data-feature-cat="quality" aria-selected="false">Testing, Profiling &amp; Repair</button>
+          <button class="feature-tab" type="button" data-feature-cat="telemetry" aria-selected="false">Telemetry &amp; System</button>
+          <button class="feature-tab" type="button" data-feature-cat="learning" aria-selected="false">Learning Lab &amp; Arcade</button>
+        </div>
+        <div class="feature-grid" id="feature-grid"></div>
       </div>
     </section>
 
@@ -490,14 +519,12 @@
             </div>
             <div class="council-layout">
               <div class="council-models">
-                <p class="mono council-label">Local model families</p>
+                <p class="mono council-label">0.2.134 local models</p>
                 <ul class="model-pills">
-                  <li>Qwen</li>
-                  <li>Llama</li>
-                  <li>Granite</li>
-                  <li>DeepSeek</li>
+                  <li>qwen3.5:9b-q4_K_M</li>
+                  <li>gpt-oss:20b</li>
                 </ul>
-                <p class="council-copy">Chris Coder runs local models independently via Ollama and includes multi-model orchestration workflows.</p>
+                <p class="council-copy">Chris Coder runs these local models independently and includes multi-model orchestration workflows. Council X can assemble 1–10 specialist roles from ready private models.</p>
               </div>
               <div class="council-workflows" role="list">
                 <button class="workflow-card is-active" type="button" data-workflow="council-x"><span class="mono">CX</span><strong>Council X</strong><span>Multi-model orchestration</span></button>
@@ -507,6 +534,9 @@
                 <button class="workflow-card" type="button" data-workflow="proof"><span class="mono">PL</span><strong>Proof Lab</strong><span>Verification workflow</span></button>
                 <button class="workflow-card" type="button" data-workflow="twin"><span class="mono">ET</span><strong>Engineering Twin</strong><span>Project counterpart</span></button>
                 <button class="workflow-card" type="button" data-workflow="time"><span class="mono">TM</span><strong>Project Time Machine</strong><span>Project-state workflow</span></button>
+                <button class="workflow-card" type="button" data-workflow="quantum"><span class="mono">QT</span><strong>Quantum</strong><span>Two local AI drafts</span></button>
+                <button class="workflow-card" type="button" data-workflow="ghost"><span class="mono">GH</span><strong>Ghost</strong><span>Draft comparison queue</span></button>
+                <button class="workflow-card" type="button" data-workflow="overdrive"><span class="mono">OD</span><strong>Overdrive</strong><span>Local model benchmark</span></button>
               </div>
               <div class="council-detail" id="council-detail" aria-live="polite">
                 <p class="mono">Council X</p>
@@ -534,7 +564,7 @@
             </div>
             <div class="telemetry-detail" id="telemetry-detail" aria-live="polite">
               <p class="mono">CH-01 · AI token generation</p>
-              <p>Live System Telemetry watches AI token generation together with CPU, memory, storage, GPU/VRAM, and local model status. This showcase lists the monitored channels; it does not display machine readings.</p>
+              <p>The status strip reports token input, output, rate, and session totals, plus CPU, RAM, local disk free space and read/write rates, GPU/VRAM when available, and local model connection state. This showcase lists the channels; it does not display machine readings.</p>
             </div>
           </div>
         </div>
@@ -551,42 +581,51 @@
           <span class="icon-well"><svg class="icon"><use href="#i-ide"/></svg></span>
           <h3>Editor &amp; navigation</h3>
           <ul>
-            <li>Source editing and tabs</li>
-            <li>Split editor <kbd>F8</kbd></li>
-            <li>Distraction-free mode <kbd>F11</kbd></li>
-            <li>Syntax highlighting</li>
-            <li>Smart edit and identifier completion</li>
-            <li>Outline and symbols</li>
-            <li>Git workspace and commit review</li>
+            <li>Source editing, tabs, save/resume tabs</li>
+            <li>Split editor <kbd>F8</kbd> · focus mode <kbd>F11</kbd></li>
+            <li>Commands <kbd>Ctrl+Shift+P</kbd> · Explorer <kbd>Ctrl+Shift+E</kbd></li>
+            <li>Syntax colors, line numbers, active line</li>
+            <li>Smart edit, snippets, identifier completion <kbd>Ctrl+Space</kbd></li>
+            <li>Outline <kbd>Ctrl+P</kbd> · declaration <kbd>F12</kbd></li>
+            <li>Git workspace, review commit, selected commit</li>
           </ul>
         </article>
         <article class="workspace-card glass spotlight reveal">
           <span class="icon-well"><svg class="icon"><use href="#i-lang"/></svg></span>
           <h3>Python, C#, and visual tools</h3>
           <ul>
-            <li>Python and C# development</li>
-            <li>Python refactoring and rename</li>
-            <li>C# compilation</li>
-            <li>Python packaging</li>
-            <li>XAML tools and sketch</li>
-            <li>Visual Builder</li>
-            <li>Creation Station</li>
+            <li>Python and C# project templates on .NET 8</li>
+            <li>Python rename, API, imports, calls, bases, decorators</li>
+            <li>C# compilation of the draft as a library</li>
+            <li>Python packaging from selected modules</li>
+            <li>XAML sketch and structural preview</li>
+            <li>Visual Builder · Ocean, Graphite, Violet</li>
+            <li>Creation Station and Auto Game</li>
           </ul>
         </article>
         <article class="workspace-card glass spotlight reveal">
           <span class="icon-well"><svg class="icon"><use href="#i-quality"/></svg></span>
           <h3>Testing, profiling, recovery</h3>
           <ul>
-            <li>Automated and generated tests</li>
-            <li>Test history</li>
-            <li>Execution tracing</li>
-            <li>Performance profiling</li>
-            <li>Checkpoints</li>
-            <li>Recovery workflows</li>
-            <li>Repair workflows</li>
+            <li>Check draft <kbd>F7</kbd> and live checks</li>
+            <li>Generated tests, test plan, isolated Python tests</li>
+            <li>Test history, failure locations, Profile / trace</li>
+            <li>Auto repair, repair history, Ghost and Quantum</li>
+            <li>Checkpoints and Project Time Machine</li>
+            <li>Recover drafts, batch history, reversals</li>
+            <li>Project health and offline config checks</li>
           </ul>
         </article>
       </div>
+    </section>
+
+    <section class="section wrap" id="shortcuts" aria-labelledby="shortcuts-title">
+      <div class="section-head reveal">
+        <p class="kicker">Keyboard shortcuts</p>
+        <h2 id="shortcuts-title">The 0.2.134 key map, as keycaps.</h2>
+        <p class="section-lead">These shortcuts are defined in the native workspace. The website itself still uses F8, F11, and Ctrl+K / ⌘K for this showcase page.</p>
+      </div>
+      <div class="shortcut-board glass reveal" id="shortcut-board"></div>
     </section>
 
     <section class="section wrap" id="timemachine" aria-labelledby="time-title">
@@ -619,7 +658,7 @@
       <div class="section-head reveal">
         <p class="kicker">Built-In Learning Lab</p>
         <h2 id="learning-title">Beginner projects that live inside the environment.</h2>
-        <p class="section-lead">Practical lessons ship with Chris Coder across Python, C#, and visual coding.</p>
+        <p class="section-lead">Practical lessons ship with Chris Coder across Python, C#, Creation Station, Neon Drift, and the Auto Game arcade challenge.</p>
       </div>
       <div class="learn-grid">
         <article class="learn-card glass spotlight reveal">
@@ -663,6 +702,12 @@
             <p id="lesson-label" class="mono">Laser Halo</p>
           </div>
         </article>
+        <article class="learn-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-learn"/></svg></span>
+          <p class="cap-id mono">Auto Game</p>
+          <h3>Neon Drift arcade challenge</h3>
+          <p>Auto Game rolls a playable Neon Drift round. Options include Aurora, Ember, Orchid, or Ocean palettes; 3–5 lanes; Cruise, Fast, or Turbo; Survive, Treasure, or Sprint; Shield, Double points, or Slow time; Straight or Weave; and 1–3 lives. Move with arrows or A / D, pause with Space, and replay with R.</p>
+        </article>
       </div>
     </section>
 
@@ -677,7 +722,10 @@
         <div class="spec-row" role="row"><div role="rowheader">Platform</div><div role="cell">Native Windows executable</div></div>
         <div class="spec-row" role="row"><div role="rowheader">UI stack</div><div role="cell">WPF on .NET 8</div></div>
         <div class="spec-row" role="row"><div role="rowheader">Version</div><div role="cell">v0.2.134 · Active Development</div></div>
-        <div class="spec-row" role="row"><div role="rowheader">Local AI</div><div role="cell">Independent local setup via Ollama</div></div>
+        <div class="spec-row" role="row"><div role="rowheader">Local AI</div><div role="cell">Independent local models · qwen3.5:9b-q4_K_M and gpt-oss:20b</div></div>
+        <div class="spec-row" role="row"><div role="rowheader">Native chrome</div><div role="cell">WPF Theme.xaml · dark navy surfaces, cyan focus, red mark</div></div>
+        <div class="spec-row" role="row"><div role="rowheader">Visual Builder themes</div><div role="cell">Ocean, Graphite, Violet</div></div>
+        <div class="spec-row" role="row"><div role="rowheader">Workspace pages</div><div role="cell">Workspace, Projects, AI, Memory, Create, Testing, Tools</div></div>
         <div class="spec-row" role="row"><div role="rowheader">Defining objective</div><div role="cell">Persistent codebase memory</div></div>
       </div>
     </section>
