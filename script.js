@@ -585,6 +585,8 @@
     { label: "Jump to Architecture Stack", run: function () { location.hash = "#stack"; } },
     { label: "Jump to Auto Game", run: function () { location.hash = "#arcade"; } },
     { label: "Jump to Platform", run: function () { location.hash = "#platform"; } },
+    { label: "Jump to Local Model Roster", run: function () { location.hash = "#models"; } },
+    { label: "Jump to Flagship Closing", run: function () { location.hash = "#closing"; } },
     { label: "Explorer: Memory Center", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-memory")); } },
     { label: "Explorer: HELIX Dependency Graph", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-helix")); } },
     { label: "Explorer: Council X", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-council")); } },
