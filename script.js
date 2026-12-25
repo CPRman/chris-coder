@@ -585,6 +585,9 @@
     { label: "Jump to Architecture Stack", run: function () { location.hash = "#stack"; } },
     { label: "Jump to Auto Game", run: function () { location.hash = "#arcade"; } },
     { label: "Jump to Platform", run: function () { location.hash = "#platform"; } },
+    { label: "Start Guided Tour", run: function () { startTour(); } },
+    { label: "Jump to Local-First Comparison", run: function () { location.hash = "#versus"; } },
+    { label: "Jump to Workstation Matcher", run: function () { location.hash = "#matcher"; } },
     { label: "Jump to Local Model Roster", run: function () { location.hash = "#models"; } },
     { label: "Jump to Flagship Closing", run: function () { location.hash = "#closing"; } },
     { label: "Explorer: Memory Center", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-memory")); } },
@@ -660,7 +663,22 @@
     if (event.key === "Escape") {
       setNavOpen(false);
       if (cmdkOpen) closeCmdk();
+      else if (tourOpen) stopTour();
       if (document.body.classList.contains("focus-mode")) setFocusMode(false);
+    }
+    if (tourOpen && !cmdkOpen && event.key === "ArrowRight") {
+      const tag = (event.target && event.target.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && event.target !== arcadeCanvasSafe()) {
+        event.preventDefault();
+        stepTour(1);
+      }
+    }
+    if (tourOpen && !cmdkOpen && event.key === "ArrowLeft") {
+      const tag = (event.target && event.target.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA" && event.target !== arcadeCanvasSafe()) {
+        event.preventDefault();
+        stepTour(-1);
+      }
     }
     if (event.key === "F8") {
       event.preventDefault();
@@ -1173,6 +1191,158 @@
     if (!reduceMotion) requestAnimationFrame(stepArcade);
     else drawArcade();
   }
+
+  const tourStops = [
+    { selector: "#hero-ide", caption: "Hero IDE: a showcase illustration of the native Windows workspace, Memory Center, and local chat." },
+    { selector: "#compare", caption: "Persistent Memory Simulator: watch an owner-confirmed rule stay in force across a change." },
+    { selector: "#panel-helix", caption: "HELIX blast-radius graph: click a file to light upstream and downstream impact.", prepare: function () { activateTab(document.querySelector("#tab-helix")); } },
+    { selector: "#pipeline", caption: "Council X pipeline: Memory Center, HELIX DNA, local models, relay, Proof Lab, and checkpoint." },
+    { selector: "#arcade", caption: "Auto Game: a self-contained Neon Drift homage. Use arrows, WASD, or the on-screen controls." }
+  ];
+  const tourDock = document.querySelector("#tour-dock");
+  const tourStep = document.querySelector("#tour-step");
+  const tourCaption = document.querySelector("#tour-caption");
+  const tourStartBtn = document.querySelector("#tour-start");
+  let tourOpen = false;
+  let tourIndex = 0;
+
+  function arcadeCanvasSafe() {
+    return document.querySelector("#arcade-canvas");
+  }
+
+  function clearTourSpotlight() {
+    document.querySelectorAll(".tour-spotlight").forEach(function (node) {
+      node.classList.remove("tour-spotlight");
+    });
+  }
+
+  function renderTour() {
+    const stop = tourStops[tourIndex];
+    if (!stop || !tourDock) return;
+    if (stop.prepare) stop.prepare();
+    clearTourSpotlight();
+    const target = document.querySelector(stop.selector);
+    if (target) {
+      target.hidden = false;
+      void target.offsetHeight;
+      target.classList.add("tour-spotlight");
+      if (target.classList.contains("reveal")) target.classList.add("is-visible");
+      target.querySelectorAll(".reveal").forEach(function (node) { node.classList.add("is-visible"); });
+      const section = target.closest(".section");
+      if (section) section.querySelectorAll(".reveal").forEach(function (node) { node.classList.add("is-visible"); });
+      window.requestAnimationFrame(function () {
+        const header = document.querySelector(".site-header");
+        const headerH = header ? header.offsetHeight : 76;
+        const dockSpace = tourDock ? tourDock.offsetHeight + 28 : 120;
+        const rect = target.getBoundingClientRect();
+        const available = window.innerHeight - headerH - dockSpace - 16;
+        let top = window.scrollY + rect.top - headerH - 16;
+        if (rect.height > available) {
+          top = window.scrollY + rect.bottom - (window.innerHeight - dockSpace) + 8;
+        }
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    }
+    if (tourStep) tourStep.textContent = "Step " + (tourIndex + 1) + " of " + tourStops.length;
+    if (tourCaption) tourCaption.textContent = stop.caption;
+    const prevBtn = document.querySelector("#tour-prev");
+    const nextBtn = document.querySelector("#tour-next");
+    if (prevBtn) prevBtn.disabled = tourIndex === 0;
+    if (nextBtn) nextBtn.disabled = tourIndex === tourStops.length - 1;
+  }
+
+  function startTour() {
+    tourOpen = true;
+    tourIndex = 0;
+    document.body.classList.add("tour-active");
+    if (tourDock) tourDock.hidden = false;
+    renderTour();
+    const nextBtn = document.querySelector("#tour-next");
+    if (nextBtn) nextBtn.focus();
+  }
+
+  function stopTour() {
+    tourOpen = false;
+    document.body.classList.remove("tour-active");
+    clearTourSpotlight();
+    if (tourDock) tourDock.hidden = true;
+    if (tourStartBtn) tourStartBtn.focus();
+  }
+
+  function stepTour(delta) {
+    if (!tourOpen) return;
+    const next = tourIndex + delta;
+    if (next < 0) return;
+    if (next >= tourStops.length) {
+      stopTour();
+      return;
+    }
+    tourIndex = next;
+    renderTour();
+  }
+
+  if (tourStartBtn) tourStartBtn.addEventListener("click", startTour);
+  const tourPrev = document.querySelector("#tour-prev");
+  const tourNext = document.querySelector("#tour-next");
+  const tourFinish = document.querySelector("#tour-finish");
+  if (tourPrev) tourPrev.addEventListener("click", function () { stepTour(-1); });
+  if (tourNext) tourNext.addEventListener("click", function () { stepTour(1); });
+  if (tourFinish) tourFinish.addEventListener("click", stopTour);
+
+  const matcherTiers = {
+    compact: {
+      role: "Compact · 8 GB VRAM: recommended role is fast inline completion, with daily chat on the quantized primary model.",
+      models: {
+        "qwen2.5-coder:3b": "Fast inline completion",
+        "qwen3.5:9b-q4_K_M": "Daily chat"
+      }
+    },
+    performance: {
+      role: "Performance · 16 GB VRAM: recommended role is daily chat, with deep reasoning available from an 8B specialist when already present.",
+      models: {
+        "qwen3.5:9b-q4_K_M": "Daily chat",
+        "llama3.1:8b": "Daily chat specialist",
+        "granite3.3:8b": "Daily chat specialist",
+        "deepseek-r1:8b": "Deep reasoning",
+        "qwen2.5-coder:3b": "Fast inline completion"
+      }
+    },
+    workstation: {
+      role: "Workstation · 24 GB+ VRAM: recommended role is full Council X relay, including the second primary chat model.",
+      models: {
+        "qwen3.5:9b-q4_K_M": "Daily chat",
+        "gpt-oss:20b": "Council Relay challenge",
+        "qwen2.5-coder:3b": "Fast inline completion",
+        "llama3.1:8b": "Council X specialist",
+        "granite3.3:8b": "Council X specialist",
+        "deepseek-r1:8b": "Deep reasoning"
+      }
+    }
+  };
+  const matcherRole = document.querySelector("#matcher-role");
+  document.querySelectorAll("[data-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const tier = matcherTiers[btn.getAttribute("data-tier")];
+      if (!tier) return;
+      document.querySelectorAll("[data-tier]").forEach(function (item) {
+        const on = item === btn;
+        item.classList.toggle("is-active", on);
+        item.setAttribute("aria-pressed", String(on));
+      });
+      document.querySelectorAll(".model-card[data-model]").forEach(function (card) {
+        const name = card.getAttribute("data-model");
+        const fit = Boolean(tier.models[name]);
+        card.classList.toggle("is-fit", fit);
+        card.classList.toggle("is-dim", !fit);
+        const role = card.querySelector(".model-role");
+        if (role) {
+          role.hidden = !fit;
+          role.textContent = fit ? tier.models[name] : "";
+        }
+      });
+      if (matcherRole) matcherRole.textContent = tier.role;
+    });
+  });
 
   const backTop = document.querySelector("#back-top");
   function updateBackTop() {

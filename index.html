@@ -113,6 +113,10 @@
           HELIX DNA maps what a change will touch, and multi-model orchestration reviews work on the machine
           with <span class="mono">qwen3.5:9b-q4_K_M</span> and <span class="mono">gpt-oss:20b</span>.
         </p>
+        <div class="hero-actions">
+          <button class="tour-start" type="button" id="tour-start">Start Guided Tour</button>
+          <p class="hero-tour-note">Five flagship stops · about 30 seconds · Esc to exit</p>
+        </div>
         <ul class="hero-meta" aria-label="Release facts">
           <li><span>Version</span><strong class="mono">v0.2.134</strong></li>
           <li><span>Status</span><strong>Active Development</strong></li>
@@ -121,7 +125,7 @@
         </ul>
       </div>
 
-      <div class="ide-stage">
+      <div class="ide-stage" id="hero-ide">
         <div class="ide-window" data-ide-window>
           <div class="ide-titlebar">
             <span class="ide-leds" aria-hidden="true">
@@ -202,6 +206,53 @@
           <h3>Repeated mistakes</h3>
           <p>Fixes that already landed should stay fixed. Persistent memory exists so rejected approaches and corrected errors are not reintroduced.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="versus" aria-labelledby="versus-title">
+      <div class="section-head reveal">
+        <p class="kicker">Local-first contrast</p>
+        <h2 id="versus-title">What stays on the machine, and what a cloud-only assistant typically leaves behind.</h2>
+        <p class="section-lead">This matrix compares documented Chris Coder architecture with the usual shape of cloud-only AI assistants. It is a capability contrast, not a benchmark, ranking, or pricing claim.</p>
+      </div>
+      <div class="compare-matrix glass reveal">
+        <table>
+          <caption class="sr-only">Typical cloud-only AI assistants versus Chris Coder local-first native IDE</caption>
+          <thead>
+            <tr>
+              <th scope="col">Concern</th>
+              <th scope="col">Typical cloud-only AI assistants</th>
+              <th scope="col">Chris Coder · local-first native IDE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Code privacy</th>
+              <td>Source, prompts, and review context commonly leave the workstation for a hosted model.</td>
+              <td>Local chat and Council review stay on the machine with private Ollama models. No cloud API is required for the documented local workflow.</td>
+            </tr>
+            <tr>
+              <th scope="row">Memory continuity</th>
+              <td>Session context often fades as the conversation moves on, so settled requirements can be lost.</td>
+              <td>Memory Center keeps project histories, standards, rejected approaches, and owner-confirmed rules in force across later work.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dependency awareness</th>
+              <td>A reply may describe a file without mapping what that change will touch.</td>
+              <td>HELIX DNA provides live dependency mapping, file impact analysis, and dependency graphs inside the workspace.</td>
+            </tr>
+            <tr>
+              <th scope="row">Multi-model orchestration</th>
+              <td>A single hosted model usually owns the draft, review, and follow-up.</td>
+              <td>Council X and Council Relay orchestrate independent local models, with Proof Lab and checkpoints after the review.</td>
+            </tr>
+            <tr>
+              <th scope="row">Runtime independence</th>
+              <td>The assistant typically depends on a remote service, account, and network path.</td>
+              <td>Chris Coder is a native Windows executable on WPF and .NET 8, with a private local runtime on the owner’s hardware.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -836,13 +887,24 @@
         <h2 id="platform-title">A native executable, independent local models.</h2>
         <p class="section-lead">The flagship stack is a Windows executable, a private local runtime, and hardware telemetry that never leaves the machine.</p>
       </div>
+      <div class="workstation-matcher glass reveal" id="matcher">
+        <p class="kicker">Windows workstation matcher</p>
+        <h3>Match documented local models to a VRAM tier.</h3>
+        <p class="matcher-lead">Showcase guidance for typical local-runtime fit on a Windows workstation. This is not a measured hardware requirement from Chris Coder, and extra Council X models are used only when already present.</p>
+        <div class="matcher-tiers" role="group" aria-label="Workstation VRAM tiers">
+          <button class="matcher-tier" type="button" data-tier="compact" aria-pressed="false">Compact · 8 GB VRAM</button>
+          <button class="matcher-tier" type="button" data-tier="performance" aria-pressed="false">Performance · 16 GB VRAM</button>
+          <button class="matcher-tier" type="button" data-tier="workstation" aria-pressed="false">Workstation · 24 GB+ VRAM</button>
+        </div>
+        <p class="matcher-role" id="matcher-role" aria-live="polite">Choose a tier to highlight best-fit documented models and a recommended workflow role.</p>
+      </div>
       <div class="model-roster reveal" id="models">
-        <article class="model-card glass"><p class="mono">Chat · primary</p><h3>qwen3.5:9b-q4_K_M</h3><p>Default local chat model in 0.2.134. Runs independently on the machine.</p></article>
-        <article class="model-card glass"><p class="mono">Chat · primary</p><h3>gpt-oss:20b</h3><p>Second local chat model. Council Relay uses the other model to challenge a lead review.</p></article>
-        <article class="model-card glass"><p class="mono">Council X candidate</p><h3>qwen2.5-coder:3b</h3><p>Eligible for Council X only when its private manifest and live tag already exist.</p></article>
-        <article class="model-card glass"><p class="mono">Council X candidate</p><h3>llama3.1:8b</h3><p>Eligible for Council X specialist roles when already present locally. No download step.</p></article>
-        <article class="model-card glass"><p class="mono">Council X candidate</p><h3>granite3.3:8b</h3><p>Eligible for Council X specialist roles when already present locally. No cloud API.</p></article>
-        <article class="model-card glass"><p class="mono">Council X candidate</p><h3>deepseek-r1:8b</h3><p>Eligible for Council X specialist roles when already present locally. Extra candidates stay optional.</p></article>
+        <article class="model-card glass" data-model="qwen3.5:9b-q4_K_M"><p class="mono">Chat · primary</p><h3>qwen3.5:9b-q4_K_M</h3><p>Default local chat model in 0.2.134. Runs independently on the machine.</p><p class="model-role mono" hidden></p></article>
+        <article class="model-card glass" data-model="gpt-oss:20b"><p class="mono">Chat · primary</p><h3>gpt-oss:20b</h3><p>Second local chat model. Council Relay uses the other model to challenge a lead review.</p><p class="model-role mono" hidden></p></article>
+        <article class="model-card glass" data-model="qwen2.5-coder:3b"><p class="mono">Council X candidate</p><h3>qwen2.5-coder:3b</h3><p>Eligible for Council X only when its private manifest and live tag already exist.</p><p class="model-role mono" hidden></p></article>
+        <article class="model-card glass" data-model="llama3.1:8b"><p class="mono">Council X candidate</p><h3>llama3.1:8b</h3><p>Eligible for Council X specialist roles when already present locally. No download step.</p><p class="model-role mono" hidden></p></article>
+        <article class="model-card glass" data-model="granite3.3:8b"><p class="mono">Council X candidate</p><h3>granite3.3:8b</h3><p>Eligible for Council X specialist roles when already present locally. No cloud API.</p><p class="model-role mono" hidden></p></article>
+        <article class="model-card glass" data-model="deepseek-r1:8b"><p class="mono">Council X candidate</p><h3>deepseek-r1:8b</h3><p>Eligible for Council X specialist roles when already present locally. Extra candidates stay optional.</p><p class="model-role mono" hidden></p></article>
       </div>
       <div class="instrument-panel glass reveal" aria-label="Illustrative telemetry instrumentation">
         <p class="mono">Precision telemetry · illustrative channels, not live readings</p>
@@ -892,6 +954,17 @@
   </footer>
 
   <button class="back-top" id="back-top" type="button" hidden>Back to top</button>
+  <div class="tour-dock" id="tour-dock" hidden role="region" aria-label="Guided tour" aria-live="polite">
+    <div class="tour-dock-copy">
+      <p class="mono" id="tour-step">Step 1 of 5</p>
+      <p id="tour-caption">The Hero IDE window is a showcase illustration of the native workspace.</p>
+    </div>
+    <div class="tour-dock-actions">
+      <button class="mini-btn" type="button" id="tour-prev">Prev</button>
+      <button class="mini-btn" type="button" id="tour-next">Next</button>
+      <button class="mini-btn" type="button" id="tour-finish">Finish</button>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <div class="cmdk" id="cmdk" hidden>
