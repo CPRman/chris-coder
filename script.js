@@ -30,20 +30,23 @@
   const workflowCopy = {
     "council-x": { kicker: "Council X", title: "Multi-model orchestration", body: "Council X is one of the named multi-model orchestration workflows in Chris Coder, used alongside independent local models served by Ollama." },
     relay: { kicker: "Council Relay", title: "Handoff across models", body: "Council Relay is part of the multi-model orchestration set, sitting with Council X, Model Lab, Mission Control, Proof Lab, Engineering Twin, and Project Time Machine." },
-    lab: { kicker: "Model Lab", title: "Local model workspace", body: "Model Lab is included among the multi-model workflows that accompany independent Ollama models such as the Qwen, Llama, Granite, and DeepSeek families." },
+    lab: { kicker: "Model Lab", title: "Local model comparison", body: "Model Lab compares the two 0.2.134 local models with fixed coding questions and measured speed, and keeps a local history of those measurements." },
     mission: { kicker: "Mission Control", title: "Orchestrated sessions", body: "Mission Control is one of the named orchestration workflows in Chris Coder’s local-first, multi-model AI surface." },
     proof: { kicker: "Proof Lab", title: "Verification workflow", body: "Proof Lab is listed with the multi-model orchestration workflows that sit beside local Ollama models." },
     twin: { kicker: "Engineering Twin", title: "Project counterpart", body: "Engineering Twin is part of the same multi-model workflow family as Council X, Council Relay, Model Lab, Mission Control, Proof Lab, and Project Time Machine." },
-    time: { kicker: "Project Time Machine", title: "Project-state workflow", body: "Project Time Machine is included among Chris Coder’s multi-model orchestration workflows, alongside local-first Ollama model support." }
+    time: { kicker: "Project Time Machine", title: "Project-state workflow", body: "Project Time Machine searches scoped project history and can stage a selected verified checkpoint." },
+    quantum: { kicker: "Quantum", title: "Two local AI drafts", body: "Quantum compares two local AI drafts with isolated Python tests." },
+    ghost: { kicker: "Ghost", title: "Draft comparison queue", body: "Ghost compares two local drafts and reruns the winner three times. Queue Ghost, Ghost preflight, and Ghost queue pin, preview, and resume those experiments." },
+    overdrive: { kicker: "Overdrive", title: "Local model benchmark", body: "Overdrive benchmarks the selected private model with synthetic requests. No project files or saved notes are sent." }
   };
 
   const telemetryCopy = {
-    tokens: "Live System Telemetry watches AI token generation together with CPU, memory, storage, GPU/VRAM, and local model status. This showcase lists the monitored channels; it does not display machine readings.",
-    cpu: "CPU is one of the live telemetry channels in Chris Coder, monitored in real time with memory, storage, GPU/VRAM, token generation, and local model status.",
-    memory: "Memory is monitored as part of Live System Telemetry, alongside CPU, storage, GPU/VRAM, AI token generation, and local model status.",
-    storage: "Storage is a live telemetry channel in Chris Coder, tracked with CPU, memory, GPU/VRAM, token generation, and local model status.",
-    gpu: "GPU and VRAM are monitored in real time as part of Live System Telemetry, together with CPU, memory, storage, token generation, and local model status.",
-    model: "Local model status is part of Live System Telemetry, so the workspace can watch Ollama model state alongside token generation and system resources."
+    tokens: "The token meter reports last-call input and output, tokens per second, and a session total across local model calls. This showcase lists the channel; it does not display machine readings.",
+    cpu: "CPU usage is sampled from system times and shown on the live meters with RAM, GPU, and disk readings.",
+    memory: "RAM load is sampled as a percentage and shown with CPU and GPU/VRAM on the live meters.",
+    storage: "Disk telemetry reports local free space and read/write rates for the workspace drive.",
+    gpu: "When a local GPU query tool is available, Chris Coder reports GPU utilization and VRAM used versus total.",
+    model: "Local model status shows whether the selected private model is connected, found, or offline, with Connect and AI diagnostics for recovery."
   };
 
   const lessonNames = {
@@ -572,6 +575,8 @@
     { label: "Jump to Memory Simulator", run: function () { location.hash = "#compare"; } },
     { label: "Jump to Time Machine", run: function () { location.hash = "#timemachine"; } },
     { label: "Jump to Capabilities", run: function () { location.hash = "#capabilities"; } },
+    { label: "Jump to Feature Directory", run: function () { location.hash = "#features"; } },
+    { label: "Jump to Keyboard Shortcuts", run: function () { location.hash = "#shortcuts"; } },
     { label: "Jump to Explorer", run: function () { location.hash = "#explorer"; } },
     { label: "Jump to Workspace", run: function () { location.hash = "#workspace"; } },
     { label: "Jump to Learning Lab", run: function () { location.hash = "#learning"; } },
@@ -580,6 +585,14 @@
     { label: "Explorer: HELIX Dependency Graph", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-helix")); } },
     { label: "Explorer: Council X", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-council")); } },
     { label: "Explorer: Live Telemetry", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-telemetry")); } },
+    { label: "Features: Memory & Recall", run: function () { location.hash = "#features"; featureCat = "memory"; filterFeatures(); } },
+    { label: "Features: HELIX Intelligence", run: function () { location.hash = "#features"; featureCat = "helix"; filterFeatures(); } },
+    { label: "Features: Multi-Model AI", run: function () { location.hash = "#features"; featureCat = "ai"; filterFeatures(); } },
+    { label: "Features: Editor & Workspace", run: function () { location.hash = "#features"; featureCat = "editor"; filterFeatures(); } },
+    { label: "Features: Languages & Visual Builder", run: function () { location.hash = "#features"; featureCat = "languages"; filterFeatures(); } },
+    { label: "Features: Testing, Profiling & Repair", run: function () { location.hash = "#features"; featureCat = "quality"; filterFeatures(); } },
+    { label: "Features: Telemetry & System", run: function () { location.hash = "#features"; featureCat = "telemetry"; filterFeatures(); } },
+    { label: "Features: Learning Lab & Arcade", run: function () { location.hash = "#features"; featureCat = "learning"; filterFeatures(); } },
     { label: "Theme: Ocean", run: function () { setTheme("ocean"); } },
     { label: "Theme: Graphite", run: function () { setTheme("graphite"); } },
     { label: "Theme: Violet", run: function () { setTheme("violet"); } }
@@ -735,6 +748,166 @@
     ideWindow.addEventListener("pointerleave", function () {
       ideWindow.style.transform = "";
     });
+  }
+
+  const featureCatalog = [
+    { id: "memory-center", cat: "memory", title: "Memory Center", summary: "Search, edit, pin, forget, and back up durable local memories.", details: ["Owner-confirmed notes stay scoped to the project or owner store.", "Recall can include approved memories in later AI requests, or be turned off for the session.", "Memory health inspects the store and latest scoped backups without changing them."], keys: [] },
+    { id: "recall-preview", cat: "memory", title: "Recall preview", summary: "Review which memory records match the current task or question.", details: ["Shows the memories selected for the next request before they are used.", "Works with the Recall toggle on the Memory page."], keys: [] },
+    { id: "memory-health", cat: "memory", title: "Memory health", summary: "Inspect integrity, scope, restart, and live recall checks.", details: ["Test memory restart uses synthetic data across fresh backend processes without AI.", "Test live memory checks recall with synthetic data on the selected private local model."], keys: [] },
+    { id: "project-brief", cat: "memory", title: "Project brief", summary: "Read or update persistent local engineering notes.", details: ["Keeps a durable brief with the project instead of relying on the current chat.", "Revisions stay attached to the local memory store."], keys: [] },
+    { id: "helix-dna", cat: "helix", title: "HELIX DNA", summary: "Compare project fingerprints, Python imports, project references, and experiment history.", details: ["Live dependency mapping and dependency graphs sit in the HELIX surface.", "Ctrl+F focuses the HELIX filter when that panel is open."], keys: ["Ctrl+F"] },
+    { id: "file-impact", cat: "helix", title: "File impact", summary: "Trace callers, tests, and dependencies of the open file on disk.", details: ["Shows what a saved file touches before a change lands.", "Engineering Twin reuses this map for a conservative Python test plan."], keys: [] },
+    { id: "explore-pc", cat: "helix", title: "Explore PC & drive scan", summary: "Discover projects, catalog saved locations, and scan mounted local drives.", details: ["Search drive finds projects on mounted local drives.", "Catalog can export or import a portable project index.", "Explore PC looks for older projects and archives."], keys: [] },
+    { id: "project-symbols", cat: "helix", title: "Python intelligence browsers", summary: "Browse API signatures, imports, uses, calls, bases, decorators, exceptions, and context managers.", details: ["Find declaration at caret with F12, uses with Shift+F12, and calls with Alt+F12.", "Task markers find TODO, FIXME, and similar comments."], keys: ["F12", "Shift+F12", "Alt+F12"] },
+    { id: "council-x", cat: "ai", title: "Council X", summary: "Assemble 1–10 specialist roles using ready private models.", details: ["Council X models previews verified local model copies.", "A quick-action tool on the Tools page."], keys: [] },
+    { id: "council-relay", cat: "ai", title: "Council Relay", summary: "Review exact source with a lead model and challenge its claims with the other model.", details: ["Verdicts include supported, challenged, uncertain, and additional.", "Council review can compare two private reviews of selected code or the full draft."], keys: [] },
+    { id: "quantum", cat: "ai", title: "Quantum", summary: "Compare two local AI drafts with isolated Python tests.", details: ["Run history keeps the last 100 completed Ghost and Quantum runs for the project."], keys: [] },
+    { id: "ghost", cat: "ai", title: "Ghost queue", summary: "Compare two local drafts, rerun the winner, and queue later experiments.", details: ["Queue Ghost pins the saved target, selected tests, and task.", "Ghost preflight previews the next ten jobs without running them.", "Ghost queue runs, resumes, and reviews persistent project experiments."], keys: [] },
+    { id: "model-lab", cat: "ai", title: "Model Lab", summary: "Compare both local models with fixed coding questions and measured speed.", details: ["0.2.134 selects qwen3.5:9b-q4_K_M or gpt-oss:20b.", "Model Lab history can inspect or forget local benchmark measurements."], keys: [] },
+    { id: "mission-control", cat: "ai", title: "Mission Control", summary: "Plan and hand off reviewed development missions.", details: ["Sits on the AI page with Connect, Council X, and Test model."], keys: [] },
+    { id: "overdrive", cat: "ai", title: "Overdrive", summary: "Benchmark the selected private model with synthetic requests.", details: ["The confirmation notes that no files or saved notes are sent.", "Chat speed, Standard 32K, and Auto context adjust local chat sizing."], keys: [] },
+    { id: "proof-lab", cat: "ai", title: "Proof Lab", summary: "Compare two local candidates, show test evidence, and repeat the winning suite before review.", details: ["Keeps the winning result in front of the owner before a draft is accepted."], keys: [] },
+    { id: "engineering-twin", cat: "ai", title: "Engineering Twin", summary: "Map saved-file impact and review the conservative Python test plan.", details: ["Pairs HELIX file impact with a cautious test selection."], keys: [] },
+    { id: "time-machine", cat: "ai", title: "Project Time Machine", summary: "Search scoped project history and stage a selected verified checkpoint.", details: ["History groups include Memory, Brief, Run, Repair, Save, HELIX, Batch, and Checkpoint."], keys: [] },
+    { id: "inline-ai", cat: "ai", title: "Local chat & inline AI", summary: "Send a local chat or nearby draft text to the private model.", details: ["Ctrl+Enter generates a draft or sends chat.", "Ctrl+Shift+J sends nearby text to the private model.", "Include open draft can attach the current editor text."], keys: ["Ctrl+Enter", "Ctrl+Shift+J"] },
+    { id: "tabs-split", cat: "editor", title: "Tabs, split, and focus", summary: "Edit in tabs, compare draft and saved file, and enter distraction-free mode.", details: ["Save tabs and Resume tabs restore locations and unchanged carets.", "Close a tab with Ctrl+W and cycle tabs with Ctrl+Tab."], keys: ["F8", "F11", "Ctrl+W", "Ctrl+Tab"] },
+    { id: "smart-edit", cat: "editor", title: "Smart edit & completion", summary: "Toggle smart editing, complete identifiers, and insert snippets.", details: ["Ctrl+Space completes an identifier. Ctrl+Shift+Space inserts a snippet.", "Smart edit handles Enter, Backspace, and Tab in code files.", "Ctrl+D duplicates a selection or line. Ctrl+L selects the current line."], keys: ["Ctrl+Space", "Ctrl+Shift+Space", "Ctrl+D", "Ctrl+L"] },
+    { id: "search-nav", cat: "editor", title: "Find, replace, and outline", summary: "Search the file or project, jump to a line, and open the outline.", details: ["Ctrl+F find, Ctrl+H replace, Ctrl+G go to line, F3 / Shift+F3 next or previous.", "Ctrl+Shift+F searches the project. Ctrl+P opens the outline.", "Ctrl+Shift+P opens Commands. Ctrl+Shift+E focuses Explorer."], keys: ["Ctrl+F", "Ctrl+H", "Ctrl+G", "Ctrl+P", "Ctrl+Shift+P"] },
+    { id: "line-edit", cat: "editor", title: "Line editing", summary: "Comment, move, delete, or duplicate lines from the keyboard.", details: ["Ctrl+/ toggles line comments.", "Alt+Up and Alt+Down move lines.", "Ctrl+Shift+K deletes selected lines. Ctrl+Shift+D duplicates complete lines.", "Ctrl+0 resets editor zoom. Ctrl+wheel also zooms."], keys: ["Ctrl+/", "Alt+Up", "Ctrl+Shift+K", "Ctrl+0"] },
+    { id: "git-workspace", cat: "editor", title: "Git workspace & review commit", summary: "Inspect branch, index, conflicts, and HEAD reflog, then review a commit.", details: ["Git workspace inspection does not run Git.", "Review commit uses the task text as the message for the saved tracked file.", "Review selected commit accepts Ctrl+click on up to 8 saved tracked files."], keys: [] },
+    { id: "themes-chrome", cat: "editor", title: "Native WPF chrome", summary: "Theme.xaml owns the dark navy controls, cyan focus, and Chris Coder mark.", details: ["Buttons, tabs, lists, scrollbars, and inputs use the application-local palette.", "Visual Builder separately offers Ocean, Graphite, and Violet starter themes."], keys: [] },
+    { id: "python-dev", cat: "languages", title: "Python development & rename", summary: "Create Python projects, rename identifiers, and run offline Python checks.", details: ["New projects start from a greet template plus unit tests.", "Rename Python reviews exact identifier changes in saved files.", "Offline Python checks cover syntax and advisory findings."], keys: [] },
+    { id: "csharp-dev", cat: "languages", title: "C# development & compile", summary: "Create C# projects and compile the draft as a library.", details: ["The C# template targets net8.0.", "Compile C# compiles the current draft as a library."], keys: [] },
+    { id: "python-package", cat: "languages", title: "Python packaging", summary: "Review and build a Python application archive from selected modules.", details: ["Package Python lives with History & packaging tools."], keys: [] },
+    { id: "xaml-sketch", cat: "languages", title: "XAML sketch", summary: "Inspect a structural preview and insert staged XAML snippets.", details: ["Project report also includes XAML checks."], keys: [] },
+    { id: "visual-builder", cat: "languages", title: "Visual Builder", summary: "Design a native WPF or offline website starter.", details: ["Choose a name, target, theme, layout, and controls before review.", "Themes are Ocean, Graphite, and Violet."], keys: [] },
+    { id: "creation-station", cat: "languages", title: "Creation Station", summary: "Explore interactive Python designs offline.", details: ["Lessons: Laser Halo, Geode Bloom, Drone Spiral, Signal Loom, Orbit Gear, Galaxy Forge.", "Each lesson uses a SETTING integer from 2 to 12 and a text sketch."], keys: [] },
+    { id: "check-draft", cat: "quality", title: "Check draft & live checks", summary: "Run offline draft diagnostics, including after typing stops.", details: ["F7 checks the draft against the saved file.", "Live checks can be turned on for local diagnostics after typing stops."], keys: ["F7"] },
+    { id: "tests", cat: "quality", title: "Tests, history, and failures", summary: "Plan isolated tests, run selected copies, and inspect history.", details: ["Generate tests reviews a Python regression scaffold.", "Test Python previews exact inputs and runs isolated tests.", "Test failures jump to validated runner-reported source locations.", "Test history compares input hashes and can reselect source files."], keys: [] },
+    { id: "profile-trace", cat: "quality", title: "Profile / trace", summary: "Profile selected tests and record source line visits.", details: ["Uses the existing isolated runner and records execution tracing evidence."], keys: [] },
+    { id: "repair", cat: "quality", title: "Repair workflows", summary: "Repair from diagnostics, auto-repair, and review repair history.", details: ["Auto repair runs isolated tests, tries up to three repairs, and independently confirms a passing draft.", "Repair history includes interrupted runs."], keys: [] },
+    { id: "recovery-batch", cat: "quality", title: "Recovery, checkpoints, batches", summary: "Recover unsaved drafts, keep checkpoints, and reverse verified batches.", details: ["Draft batch selects 2–8 files with Ctrl+click. Apply batch confirms the reviewed set.", "Batch history reviews verified transactions and stages reversals.", "Recover drafts previews previous-session unsaved drafts."], keys: [] },
+    { id: "project-health", cat: "quality", title: "Project health & config checks", summary: "Scan saved Python, C#, and configuration files offline.", details: ["Config checks cover JSON, TOML, and XML structure.", "Scan disk checks project syntax. Check Linux runs built-in isolation checks."], keys: [] },
+    { id: "token-meter", cat: "telemetry", title: "Token meter", summary: "Show last-call tokens in and out, rate, and session totals.", details: ["The meter updates from completed local model calls.", "AI timings keep recent completed local chat timing statistics."], keys: [] },
+    { id: "hardware-meters", cat: "telemetry", title: "CPU, RAM, disk, GPU/VRAM", summary: "Sample live hardware channels on a five-second poll.", details: ["CPU comes from system times. RAM comes from GlobalMemoryStatusEx.", "Disk telemetry reports free space and read/write rates.", "GPU/VRAM is read when a local NVIDIA query tool is present."], keys: [] },
+    { id: "local-runtime", cat: "telemetry", title: "Local runtime & model status", summary: "Connect the private local runtime and inspect model inventory.", details: ["Connect starts or reconnects private AI. Test model sends a fixed diagnostic prompt.", "Verify AI checks private models and runtime against the installation inventory.", "AI diagnostics review the last private startup attempt without sending a prompt."], keys: [] },
+    { id: "learning-python", cat: "learning", title: "Python Learning Lab", summary: "Six beginner Python projects with unit tests.", details: ["Greetings and strings, Pocket calculator, Guess the number, Music playlist, Rock collection, Debug a temperature converter."], keys: [] },
+    { id: "learning-csharp", cat: "learning", title: "C# Learning Lab", summary: "Three beginner C# projects.", details: ["Calculator methods, Game score, and Drone distance."], keys: [] },
+    { id: "learning-visual", cat: "learning", title: "Visual lessons & Neon Drift", summary: "Creation Station curves plus the Neon Drift Python simulation.", details: ["Neon Drift can also be replayed as a turn-based Python simulation from a rolled seed."], keys: [] },
+    { id: "auto-game", cat: "learning", title: "Auto Game", summary: "Roll a playable Neon Drift arcade challenge.", details: ["Palettes: Aurora, Ember, Orchid, Ocean. Lanes: 3–5. Speed: Cruise, Fast, Turbo.", "Goals: Survive, Treasure, Sprint. Boosts: Shield, Double points, Slow time.", "Move with arrows or A / D, pause with Space, replay with R."], keys: ["A", "D", "Space", "R"] }
+  ];
+
+  const featureGrid = document.querySelector("#feature-grid");
+  const featureSearch = document.querySelector("#feature-search");
+  const featureCount = document.querySelector("#feature-count");
+  let featureCat = "all";
+
+  function featureMatches(item, query) {
+    const hay = (item.title + " " + item.summary + " " + item.details.join(" ") + " " + item.keys.join(" ") + " " + item.cat).toLowerCase();
+    return (!query || hay.indexOf(query) !== -1) && (featureCat === "all" || item.cat === featureCat);
+  }
+
+  function renderFeatures() {
+    if (!featureGrid) return;
+    const query = (featureSearch && featureSearch.value || "").trim().toLowerCase();
+    featureGrid.innerHTML = featureCatalog.map(function (item) {
+      const keys = item.keys.map(function (key) { return "<kbd>" + key + "</kbd>"; }).join("");
+      return '<details class="feature-card" id="feature-' + item.id + '" data-feature-id="' + item.id + '" data-feature-cat="' + item.cat + '">' +
+        "<summary><p class=\"cap-id mono\">" + item.cat + "</p><h3>" + item.title + "</h3><p>" + item.summary + "</p></summary>" +
+        '<div class="feature-body"><ul>' + item.details.map(function (line) { return "<li>" + line + "</li>"; }).join("") + "</ul>" +
+        (keys ? '<div class="feature-keys">' + keys + "</div>" : "") + "</div></details>";
+    }).join("");
+    filterFeatures();
+  }
+
+  function filterFeatures() {
+    const query = (featureSearch && featureSearch.value || "").trim().toLowerCase();
+    let shown = 0;
+    featureCatalog.forEach(function (item) {
+      const card = document.querySelector("#feature-" + item.id);
+      if (!card) return;
+      const visible = featureMatches(item, query);
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    });
+    if (featureCount) featureCount.textContent = shown + " systems";
+    document.querySelectorAll("[data-feature-cat]").forEach(function (btn) {
+      if (!btn.classList.contains("feature-tab")) return;
+      const active = btn.getAttribute("data-feature-cat") === featureCat;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  function openFeature(id) {
+    featureCat = "all";
+    if (featureSearch) featureSearch.value = "";
+    filterFeatures();
+    const card = document.querySelector("#feature-" + id);
+    if (!card) return;
+    card.hidden = false;
+    card.open = true;
+    location.hash = "#features";
+    card.scrollIntoView({ block: "center" });
+  }
+
+  if (featureGrid) {
+    renderFeatures();
+    if (featureSearch) featureSearch.addEventListener("input", filterFeatures);
+    document.querySelectorAll(".feature-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        featureCat = btn.getAttribute("data-feature-cat");
+        filterFeatures();
+      });
+    });
+    featureCatalog.forEach(function (item) {
+      commands.push({
+        label: "Feature: " + item.title,
+        run: function () { openFeature(item.id); }
+      });
+    });
+  }
+
+  const shortcutBoard = document.querySelector("#shortcut-board");
+  const shortcuts = [
+    ["Commands", ["Ctrl", "Shift", "P"]],
+    ["Focus Explorer", ["Ctrl", "Shift", "E"]],
+    ["Open file", ["Ctrl", "O"]],
+    ["Open project", ["Ctrl", "Shift", "O"]],
+    ["Find in file", ["Ctrl", "F"]],
+    ["Replace", ["Ctrl", "H"]],
+    ["Go to line", ["Ctrl", "G"]],
+    ["Find in project", ["Ctrl", "Shift", "F"]],
+    ["Outline", ["Ctrl", "P"]],
+    ["Declaration", ["F12"]],
+    ["Uses at caret", ["Shift", "F12"]],
+    ["Calls at caret", ["Alt", "F12"]],
+    ["Complete identifier", ["Ctrl", "Space"]],
+    ["Insert snippet", ["Ctrl", "Shift", "Space"]],
+    ["Save reviewed draft", ["Ctrl", "S"]],
+    ["Review draft", ["Ctrl", "R"]],
+    ["Generate draft / chat", ["Ctrl", "Enter"]],
+    ["Inline AI", ["Ctrl", "Shift", "J"]],
+    ["Split editor", ["F8"]],
+    ["Focus mode", ["F11"]],
+    ["Check draft", ["F7"]],
+    ["Reset zoom", ["Ctrl", "0"]],
+    ["Close tab", ["Ctrl", "W"]],
+    ["Next tab", ["Ctrl", "Tab"]],
+    ["Toggle comments", ["Ctrl", "/"]],
+    ["Move line up", ["Alt", "Up"]],
+    ["Delete lines", ["Ctrl", "Shift", "K"]],
+    ["Duplicate lines", ["Ctrl", "Shift", "D"]],
+    ["Select line", ["Ctrl", "L"]],
+    ["Duplicate selection or line", ["Ctrl", "D"]],
+    ["Tool search", ["Ctrl", "Shift", "T"]],
+    ["Next result", ["F4"]]
+  ];
+  if (shortcutBoard) {
+    shortcutBoard.innerHTML = shortcuts.map(function (row) {
+      return '<article class="shortcut-item"><strong>' + row[0] + '</strong><div class="shortcut-keys">' +
+        row[1].map(function (key) { return "<kbd>" + key + "</kbd>"; }).join("") + "</div></article>";
+    }).join("");
   }
 
   const spyLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
