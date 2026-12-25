@@ -29,5 +29,6 @@ The root `CNAME` file sets the custom domain to `cc.genisly.com`. Relative paths
 - `styles.css` — visual design
 - `script.js` — navigation and Architecture & Capability Explorer
 - `assets/chriscoder-icon-256.png` — official emblem and favicon
+- `assets/og-card.png` — 1200×630 social share card
 - `CNAME` — custom domain `cc.genisly.com`
 - `.nojekyll` — GitHub Pages static serving
