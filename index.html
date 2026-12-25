@@ -36,10 +36,28 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-memory" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="4.2" rx="1.2"/><rect x="4.5" y="9.9" width="15" height="4.2" rx="1.2"/><rect x="4.5" y="15.3" width="15" height="4.2" rx="1.2"/></symbol>
+    <symbol id="i-helix" viewBox="0 0 24 24"><circle cx="6.2" cy="7" r="2.1"/><circle cx="17.8" cy="7" r="2.1"/><circle cx="12" cy="17.2" r="2.3"/><path d="M8.1 8.1 10.5 15.2M15.9 8.1 13.5 15.2M8.3 7h7.4"/></symbol>
+    <symbol id="i-council" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.3"/><circle cx="17" cy="8" r="2.3"/><circle cx="12" cy="16.6" r="2.3"/><path d="M9 9.3 10.8 14.5M15 9.3 13.2 14.5M9.3 8h5.4"/></symbol>
+    <symbol id="i-ide" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M8 13l-2 2 2 2M12.5 17h4"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><path d="M8 7 4.5 12 8 17M16 7l3.5 5L16 17M13.2 6.5 10.8 17.5"/></symbol>
+    <symbol id="i-quality" viewBox="0 0 24 24"><path d="M12 3.5 19 6.5v5.2c0 4.2-2.8 7.2-7 8.8-4.2-1.6-7-4.6-7-8.8V6.5z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-tele" viewBox="0 0 24 24"><path d="M4 16.5 8 11l3.2 3.4L16 8l4 4.2"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M5 6.2h6.2A2.3 2.3 0 0 1 13.5 8.5V19H7.2A2.2 2.2 0 0 0 5 16.8z"/><path d="M19 6.2h-6.2A2.3 2.3 0 0 0 10.5 8.5V19h6.3A2.2 2.2 0 0 1 19 16.8z"/></symbol>
+    <symbol id="i-lost" viewBox="0 0 24 24"><path d="M5 8.5h9.5a3 3 0 0 1 0 6H9"/><path d="M8.2 6.2 5 8.5l3.2 2.3"/><path d="M15.5 16.8c1.8 0 3.3-1.2 3.8-2.8"/><circle cx="18.4" cy="8.2" r="1.1"/></symbol>
+    <symbol id="i-rule" viewBox="0 0 24 24"><path d="M7 4.5h10v15H7z"/><path d="M9.5 9h5M9.5 12.5h5"/><path d="m9.6 16.1 1.5 1.5 3.3-3.4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 8.5h8.5A3.5 3.5 0 0 1 19 12v.5"/><path d="m15.2 6.2 2.6 2.3-2.6 2.3"/><path d="M17 15.5H8.5A3.5 3.5 0 0 1 5 12v-.5"/><path d="m8.8 17.8-2.6-2.3 2.6-2.3"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 13V9.2M12 13l3 1.8M9 4.5h6"/></symbol>
+    <symbol id="i-python" viewBox="0 0 24 24"><path d="M9 4.5h6.2A2.3 2.3 0 0 1 17.5 6.8V10H9.8A2.3 2.3 0 0 0 7.5 12.3V15"/><path d="M15 19.5H8.8A2.3 2.3 0 0 1 6.5 17.2V14h7.7A2.3 2.3 0 0 0 16.5 11.7V9"/><circle cx="10.2" cy="7.2" r="0.7"/><circle cx="13.8" cy="16.8" r="0.7"/></symbol>
+    <symbol id="i-csharp" viewBox="0 0 24 24"><path d="M14.8 7.2A5.4 5.4 0 1 0 14.8 16.8"/><path d="M16.2 9.2h4M16.2 14.8h4M17.4 7.6v8.8M19.2 7.6v8.8"/></symbol>
+  </svg>
+
   <canvas class="helix-mesh" id="helix-mesh" aria-hidden="true"></canvas>
   <div class="ambient" aria-hidden="true">
     <div class="ambient-glow ambient-glow-cyan"></div>
     <div class="ambient-glow ambient-glow-red"></div>
+    <div class="ambient-grid"></div>
   </div>
 
   <header class="site-header" id="top">
@@ -61,6 +79,7 @@
         <button class="cmdk-trigger" type="button" id="cmdk-trigger" aria-haspopup="dialog" aria-controls="cmdk">
           <span class="mono">⌘K</span>
         </button>
+        <button class="focus-toggle" type="button" data-focus-toggle aria-pressed="false">Focus</button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -68,10 +87,11 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#purpose">Purpose</a>
-        <a href="#compare">Compare</a>
+        <a href="#compare">Memory</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#explorer">Explorer</a>
         <a href="#workspace">Workspace</a>
+        <a href="#timemachine">Time Machine</a>
         <a href="#learning">Learning Lab</a>
         <a href="#platform">Platform</a>
       </nav>
@@ -93,46 +113,66 @@
           through Ollama, while project intelligence, editing, testing, and telemetry stay on the machine.
         </p>
         <ul class="hero-meta" aria-label="Release facts">
-          <li><span>Version</span><strong>v0.2.134</strong></li>
+          <li><span>Version</span><strong class="mono">v0.2.134</strong></li>
           <li><span>Status</span><strong>Active Development</strong></li>
-          <li><span>Runtime</span><strong>.NET 8 / WPF</strong></li>
+          <li><span>Runtime</span><strong class="mono">.NET 8 / WPF</strong></li>
           <li><span>Models</span><strong>Ollama local-first</strong></li>
         </ul>
       </div>
 
-      <div class="ide-window" data-ide-window>
-        <div class="ide-titlebar">
-          <img src="./assets/chriscoder-icon-256.png" alt="" width="18" height="18">
-          <span>Chris Coder</span>
-          <span class="ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-        <div class="ide-body">
-          <div class="ide-tabs" role="tablist" aria-label="Showcase editor panes">
-            <button class="ide-tab is-active" type="button" data-ide-pane="editor">Editor</button>
-            <button class="ide-tab" type="button" data-ide-pane="memory">Memory</button>
-            <button class="ide-tab" type="button" data-ide-pane="helix">HELIX</button>
+      <div class="ide-stage">
+        <div class="ide-window" data-ide-window>
+          <div class="ide-titlebar">
+            <span class="ide-leds" aria-hidden="true">
+              <i class="led led-close"></i>
+              <i class="led led-min"></i>
+              <i class="led led-max"></i>
+            </span>
+            <img src="./assets/chriscoder-icon-256.png" alt="" width="18" height="18">
+            <span class="ide-title">Chris Coder — Workspace.cs</span>
+            <span class="ide-chip mono">WPF</span>
           </div>
-          <div class="ide-pane is-active" data-ide-view="editor">
-            <pre class="ide-code" aria-label="Illustrative editor pane"><code><span class="c-k">memory</span> KeepRequirement(<span class="c-s">"split editor uses F8"</span>)
+          <div class="ide-body">
+            <div class="ide-tabs" role="tablist" aria-label="Showcase editor panes">
+              <button class="ide-tab is-active" type="button" data-ide-pane="editor">Editor</button>
+              <button class="ide-tab" type="button" data-ide-pane="memory">Memory</button>
+              <button class="ide-tab" type="button" data-ide-pane="helix">HELIX</button>
+            </div>
+            <div class="ide-pane is-active" data-ide-view="editor">
+              <div class="ide-editor">
+                <ol class="ide-gutter" aria-hidden="true">
+                  <li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li>
+                </ol>
+                <pre class="ide-code" aria-label="Illustrative editor pane"><code><span class="c-k">memory</span> <span class="c-f">KeepRequirement</span>(<span class="c-s">"split editor uses F8"</span>)
 <span class="c-k">recall</span> established standards
 <span class="c-c">// Memory Center holds the rule for the next edit</span>
-<span class="c-k">helix</span>.MapDependencies(<span class="c-s">"Workspace.cs"</span>)</code></pre>
-          </div>
-          <div class="ide-pane" data-ide-view="memory" hidden>
-            <button class="memory-pill" type="button" id="hero-memory-pill">
-              <span class="mono">MH-07</span>
-              Established requirements recalled
-            </button>
-            <p class="ide-note">Memory Center recall and health monitoring keep owner-confirmed rules in force.</p>
-          </div>
-          <div class="ide-pane" data-ide-view="helix" hidden>
-            <div class="helix-pulse" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
+<span class="c-k">helix</span>.<span class="c-f">MapDependencies</span>(<span class="c-s">"Workspace.cs"</span>)
+<span class="c-k">ollama</span>.<span class="c-f">Generate</span>(prompt)
+<span class="c-c">// Local-first model call stays on the machine</span></code></pre>
+              </div>
             </div>
-            <p class="ide-note">HELIX DNA maps live dependencies and file impact inside the workspace.</p>
+            <div class="ide-pane" data-ide-view="memory" hidden>
+              <button class="memory-pill" type="button" id="hero-memory-pill">
+                <span class="mono">MH-07</span>
+                Established requirements recalled
+              </button>
+              <p class="ide-note">Memory Center recall and health monitoring keep owner-confirmed rules in force.</p>
+            </div>
+            <div class="ide-pane" data-ide-view="helix" hidden>
+              <div class="helix-pulse" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p class="ide-note">HELIX DNA maps live dependencies and file impact inside the workspace.</p>
+            </div>
           </div>
+          <div class="ide-statusbar">
+            <span class="ide-live"><i></i> Memory Center</span>
+            <span class="ide-live"><i></i> HELIX</span>
+            <span class="ide-live ide-live-red"><i></i> Ollama</span>
+            <span class="mono ide-keys">F8 split · F11 focus</span>
+          </div>
+          <p class="ide-caption">Showcase illustration of documented workspace surfaces, not a live product screenshot.</p>
         </div>
-        <p class="ide-caption">Showcase illustration of documented workspace surfaces, not a live product screenshot.</p>
       </div>
     </section>
 
@@ -143,17 +183,20 @@
         <p class="section-lead">Built out of frustration with AI coding assistants that lose context, forget established requirements, and repeatedly reintroduce mistakes that were already fixed.</p>
       </div>
       <div class="purpose-grid">
-        <article class="purpose-card spotlight reveal">
+        <article class="purpose-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-lost"/></svg></span>
           <p class="purpose-index mono">01</p>
           <h3>Lost context</h3>
           <p>AI coding assistants often drop the thread of a project: prior decisions, constraints, and the shape of the codebase fade as the conversation moves on.</p>
         </article>
-        <article class="purpose-card spotlight reveal">
+        <article class="purpose-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-rule"/></svg></span>
           <p class="purpose-index mono">02</p>
           <h3>Forgotten requirements</h3>
           <p>Established requirements and owner-confirmed choices should remain in force. Chris Coder treats that continuity as a first-class system.</p>
         </article>
-        <article class="purpose-card spotlight reveal">
+        <article class="purpose-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-repeat"/></svg></span>
           <p class="purpose-index mono">03</p>
           <h3>Repeated mistakes</h3>
           <p>Fixes that already landed should stay fixed. Persistent memory exists so rejected approaches and corrected errors are not reintroduced.</p>
@@ -163,22 +206,36 @@
 
     <section class="section wrap" id="compare" aria-labelledby="compare-title">
       <div class="section-head reveal">
-        <p class="kicker">Stateless AI vs. Chris Coder</p>
-        <h2 id="compare-title">An established rule should still be true later.</h2>
-        <p class="section-lead">This comparison illustrates the documented problem Chris Coder was built to address. It is not a live session log.</p>
+        <p class="kicker">Try Persistent Memory</p>
+        <h2 id="compare-title">Watch Memory Center keep an owner-confirmed rule in force.</h2>
+        <p class="section-lead">This playable simulator illustrates Memory Center recall. It is a showcase demo, not a live product session.</p>
       </div>
-      <div class="compare spotlight reveal" data-compare>
-        <div class="compare-toggle" role="tablist" aria-label="Comparison mode">
-          <button class="compare-btn is-active" type="button" role="tab" id="compare-stateless" aria-selected="true" data-compare-mode="stateless">Stateless assistant</button>
-          <button class="compare-btn" type="button" role="tab" id="compare-chris" aria-selected="false" data-compare-mode="chris">Chris Coder</button>
+      <div class="memory-sim glass spotlight reveal" data-memory-sim>
+        <div class="sim-scenarios" role="tablist" aria-label="Memory scenarios">
+          <button class="sim-scenario is-active" type="button" data-scenario="python" aria-selected="true">Python Refactor</button>
+          <button class="sim-scenario" type="button" data-scenario="xaml" aria-selected="false">C# XAML Binding</button>
+          <button class="sim-scenario" type="button" data-scenario="architecture" aria-selected="false">Architecture Rule</button>
         </div>
-        <div class="compare-stage" id="compare-stage" aria-live="polite">
-          <ol class="compare-steps">
-            <li><span class="mono">01</span> Requirement established: keep the split editor on F8.</li>
-            <li><span class="mono">02</span> Later turn: “Update the workspace shortcuts.”</li>
-            <li class="is-bad"><span class="mono">03</span> The earlier requirement is forgotten, and the old shortcut bug returns.</li>
-          </ol>
+        <div class="sim-steps" role="group" aria-label="Simulator steps">
+          <button class="sim-step is-active" type="button" data-sim-step="recall"><span class="mono">01</span> Recall constraint</button>
+          <button class="sim-step" type="button" data-sim-step="conflict"><span class="mono">02</span> Flag conflict</button>
+          <button class="sim-step" type="button" data-sim-step="safe"><span class="mono">03</span> Apply safe change</button>
         </div>
+        <div class="sim-rail" aria-hidden="true">
+          <span class="sim-rail-node is-on" data-rail="recall">Recall</span>
+          <span class="sim-rail-line"></span>
+          <span class="sim-rail-node" data-rail="conflict">Conflict</span>
+          <span class="sim-rail-line"></span>
+          <span class="sim-rail-node" data-rail="safe">Safe change</span>
+        </div>
+        <div class="sim-stage" id="sim-stage" aria-live="polite">
+          <p class="mono sim-kicker">Owner-confirmed constraint</p>
+          <h3 id="sim-title">Keep the public name <code>load_playlist</code></h3>
+          <p id="sim-copy">Memory Center recalls the naming convention before a Python rename proceeds.</p>
+          <pre class="sim-code" id="sim-code"><code>def load_playlist(path):
+    return read_tracks(path)</code></pre>
+        </div>
+        <button class="mini-btn" type="button" id="sim-play">Play scenario</button>
       </div>
     </section>
 
@@ -190,18 +247,43 @@
       </div>
 
       <div class="bento">
-        <article class="bento-card bento-memory spotlight reveal">
-          <p class="cap-id mono">01 · Memory Center</p>
+        <article class="bento-card bento-memory glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-memory"/></svg></span>
+            <p class="cap-id mono">01 · Memory Center</p>
+          </div>
           <h3>Persistent Codebase Memory</h3>
           <p>Remembers project histories, architectural decisions, user preferences, coding standards, rejected approaches, naming conventions, established requirements, and owner-confirmed memories — with recall and memory health monitoring.</p>
+          <svg class="mini-diagram" viewBox="0 0 280 72" aria-hidden="true">
+            <rect x="8" y="14" width="78" height="44" rx="8"/>
+            <rect x="100" y="14" width="78" height="44" rx="8"/>
+            <rect x="192" y="14" width="78" height="44" rx="8"/>
+            <path d="M86 36h14M178 36h14"/>
+            <text x="47" y="40">MH-04</text>
+            <text x="139" y="40">MH-07</text>
+            <text x="231" y="40">MH-08</text>
+          </svg>
         </article>
-        <article class="bento-card bento-helix spotlight reveal">
-          <p class="cap-id mono">02 · HELIX DNA</p>
+        <article class="bento-card bento-helix glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-helix"/></svg></span>
+            <p class="cap-id mono">02 · HELIX DNA</p>
+          </div>
           <h3>Project Intelligence &amp; Dependency Mapping</h3>
           <p>Formerly the project’s early codename, now the internal intelligence engine. Live dependency mapping, file impact analysis, dependency graphs, project briefs, drive scanning, and project discovery.</p>
+          <svg class="mini-diagram mini-helix" viewBox="0 0 220 88" aria-hidden="true">
+            <path d="M40 28 110 58 180 28M110 58v18"/>
+            <circle cx="40" cy="28" r="10"/>
+            <circle cx="180" cy="28" r="10"/>
+            <circle cx="110" cy="58" r="12"/>
+            <circle cx="110" cy="78" r="8"/>
+          </svg>
         </article>
-        <article class="bento-card bento-council spotlight reveal">
-          <p class="cap-id mono">03 · Local AI</p>
+        <article class="bento-card bento-council glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-council"/></svg></span>
+            <p class="cap-id mono">03 · Local AI</p>
+          </div>
           <h3>Local-First &amp; Multi-Model AI</h3>
           <p>Runs local models independently via Ollama — including Qwen, Llama, Granite, and DeepSeek families — alongside Council X, Council Relay, Model Lab, Mission Control, Proof Lab, Engineering Twin, and Project Time Machine.</p>
           <div class="relay-pulse" aria-hidden="true" data-relay>
@@ -211,8 +293,11 @@
             <span>DeepSeek</span>
           </div>
         </article>
-        <article class="bento-card bento-workspace spotlight reveal">
-          <p class="cap-id mono">04 · IDE</p>
+        <article class="bento-card bento-workspace glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-ide"/></svg></span>
+            <p class="cap-id mono">04 · IDE</p>
+          </div>
           <h3>Native Windows IDE Workspace</h3>
           <p>Source editing, tabs, split editor (<kbd>F8</kbd>), distraction-free mode (<kbd>F11</kbd>), syntax highlighting, smart edit, identifier completion, outline and symbols, Git workspace and commit review.</p>
           <div class="split-preview" data-split-preview>
@@ -221,18 +306,38 @@
           </div>
           <button class="mini-btn" type="button" data-split-toggle>Toggle F8 split preview</button>
         </article>
-        <article class="bento-card bento-lang spotlight reveal">
-          <p class="cap-id mono">05 · Languages</p>
+        <article class="bento-card bento-lang glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-lang"/></svg></span>
+            <p class="cap-id mono">05 · Languages</p>
+          </div>
           <h3>Python, C# &amp; Visual Tools</h3>
           <p>Python and C# development, Python refactoring and rename, C# compilation, Python packaging, XAML tools and sketch, Visual Builder, and Creation Station.</p>
+          <div class="lang-marks" aria-hidden="true">
+            <span><svg class="icon"><use href="#i-python"/></svg> Python</span>
+            <span><svg class="icon"><use href="#i-csharp"/></svg> C#</span>
+          </div>
         </article>
-        <article class="bento-card bento-quality spotlight reveal">
-          <p class="cap-id mono">06 · Quality</p>
+        <article class="bento-card bento-quality glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-quality"/></svg></span>
+            <p class="cap-id mono">06 · Quality</p>
+          </div>
           <h3>Testing, Profiling &amp; Recovery</h3>
           <p>Automated and generated tests, test history, execution tracing, performance profiling, checkpoints, recovery, and repair workflows.</p>
+          <svg class="mini-diagram" viewBox="0 0 220 56" aria-hidden="true">
+            <path d="M16 28h188"/>
+            <circle cx="28" cy="28" r="7"/>
+            <circle cx="84" cy="28" r="7"/>
+            <circle cx="140" cy="28" r="7"/>
+            <circle cx="196" cy="28" r="7"/>
+          </svg>
         </article>
-        <article class="bento-card bento-telemetry spotlight reveal">
-          <p class="cap-id mono">07 · Telemetry</p>
+        <article class="bento-card bento-telemetry glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-tele"/></svg></span>
+            <p class="cap-id mono">07 · Telemetry</p>
+          </div>
           <h3>Live System Telemetry</h3>
           <p>Real-time monitoring for AI token generation, CPU, memory, storage, GPU/VRAM, and local model status.</p>
           <div class="tele-bars" data-tele-bars>
@@ -241,8 +346,11 @@
           </div>
           <p class="micro-note">Illustrative channel motion, not machine readings.</p>
         </article>
-        <article class="bento-card bento-learn spotlight reveal">
-          <p class="cap-id mono">08 · Learning Lab</p>
+        <article class="bento-card bento-learn glass spotlight reveal">
+          <div class="bento-top">
+            <span class="icon-well"><svg class="icon"><use href="#i-learn"/></svg></span>
+            <p class="cap-id mono">08 · Learning Lab</p>
+          </div>
           <h3>Built-In Learning Lab</h3>
           <p>Practical beginner projects built into the environment across Python, C#, and visual coding lessons.</p>
         </article>
@@ -256,7 +364,7 @@
         <p class="section-lead">These panels illustrate documented Chris Coder capabilities. They are architectural views for this showcase, not live application screenshots.</p>
       </div>
 
-      <div class="explorer spotlight" data-explorer>
+      <div class="explorer glass spotlight" data-explorer>
         <div class="explorer-tabs" role="tablist" aria-label="Capability views">
           <button class="explorer-tab is-active" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="true">
             <span class="mono">01</span> Memory Center
@@ -311,60 +419,62 @@
                 <p class="kicker">HELIX DNA</p>
                 <h3>Project intelligence and dependency mapping</h3>
               </div>
-              <p class="panel-note mono">internal engine · formerly the early codename</p>
+              <p class="panel-note mono">illustrative blast-radius graph</p>
             </div>
             <div class="helix-layout">
               <div class="helix-graph" id="helix-graph">
-                <svg viewBox="0 0 640 420" role="img" aria-labelledby="helix-graph-title helix-graph-desc">
-                  <title id="helix-graph-title">HELIX capability graph</title>
-                  <desc id="helix-graph-desc">A conceptual graph of HELIX DNA functions: dependency mapping, file impact analysis, dependency graphs, project briefs, drive scanning, and project discovery.</desc>
+                <svg viewBox="0 0 680 460" role="img" aria-labelledby="helix-graph-title helix-graph-desc">
+                  <title id="helix-graph-title">HELIX blast-radius graph</title>
+                  <desc id="helix-graph-desc">An illustrative dependency graph of Chris Coder workspace files. Hover or click a node to light upstream and downstream paths.</desc>
                   <defs>
-                    <linearGradient id="helix-line" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#6ed4f0" stop-opacity="0.15"/>
-                      <stop offset="100%" stop-color="#6ed4f0" stop-opacity="0.7"/>
-                    </linearGradient>
+                    <filter id="helix-glow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
                   </defs>
-                  <g class="helix-edges" fill="none" stroke="url(#helix-line)" stroke-width="1.4">
-                    <path d="M320 210 L168 92"/>
-                    <path d="M320 210 L472 92"/>
-                    <path d="M320 210 L118 250"/>
-                    <path d="M320 210 L522 250"/>
-                    <path d="M320 210 L214 348"/>
-                    <path d="M320 210 L426 348"/>
+                  <g class="helix-edges" fill="none" stroke-width="1.6">
+                    <path data-edge="MainWindow.xaml.cs>HelixEngine.cs" d="M176 108 L340 228"/>
+                    <path data-edge="MainWindow.xaml.cs>MemoryCenter.cs" d="M176 108 L508 104"/>
+                    <path data-edge="HelixEngine.cs>MemoryCenter.cs" d="M340 228 L508 104"/>
+                    <path data-edge="HelixEngine.cs>OllamaBridge.cs" d="M340 228 L132 292"/>
+                    <path data-edge="CouncilRelay.cs>OllamaBridge.cs" d="M548 292 L132 292"/>
+                    <path data-edge="TestRunner.cs>HelixEngine.cs" d="M340 376 L340 228"/>
+                    <path data-edge="TestRunner.cs>MemoryCenter.cs" d="M340 376 L508 104"/>
                   </g>
-                  <g class="helix-node is-active" data-helix="core" transform="translate(320 210)" tabindex="0" role="button" aria-label="HELIX DNA core">
+                  <g class="helix-node" data-helix="MainWindow.xaml.cs" transform="translate(176 108)" tabindex="0" role="button" aria-label="MainWindow.xaml.cs">
+                    <circle r="32"/><text text-anchor="middle" y="4">Window</text>
+                    <text class="helix-file" text-anchor="middle" y="50">MainWindow.xaml.cs</text>
+                  </g>
+                  <g class="helix-node" data-helix="MemoryCenter.cs" transform="translate(508 104)" tabindex="0" role="button" aria-label="MemoryCenter.cs">
+                    <circle r="32"/><text text-anchor="middle" y="4">Memory</text>
+                    <text class="helix-file" text-anchor="middle" y="50">MemoryCenter.cs</text>
+                  </g>
+                  <g class="helix-node is-active" data-helix="HelixEngine.cs" transform="translate(340 228)" tabindex="0" role="button" aria-label="HelixEngine.cs">
                     <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19"/>
                     <text text-anchor="middle" y="5">HELIX</text>
+                    <text class="helix-file" text-anchor="middle" y="56">HelixEngine.cs</text>
                   </g>
-                  <g class="helix-node" data-helix="mapping" transform="translate(168 92)" tabindex="0" role="button" aria-label="Live dependency mapping">
-                    <circle r="28"/><text text-anchor="middle" y="4">Map</text>
+                  <g class="helix-node" data-helix="OllamaBridge.cs" transform="translate(132 292)" tabindex="0" role="button" aria-label="OllamaBridge.cs">
+                    <circle r="32"/><text text-anchor="middle" y="4">Ollama</text>
+                    <text class="helix-file" text-anchor="middle" y="50">OllamaBridge.cs</text>
                   </g>
-                  <g class="helix-node" data-helix="impact" transform="translate(472 92)" tabindex="0" role="button" aria-label="File impact analysis">
-                    <circle r="28"/><text text-anchor="middle" y="4">Impact</text>
+                  <g class="helix-node" data-helix="CouncilRelay.cs" transform="translate(548 292)" tabindex="0" role="button" aria-label="CouncilRelay.cs">
+                    <circle r="32"/><text text-anchor="middle" y="4">Relay</text>
+                    <text class="helix-file" text-anchor="middle" y="50">CouncilRelay.cs</text>
                   </g>
-                  <g class="helix-node" data-helix="graphs" transform="translate(118 250)" tabindex="0" role="button" aria-label="Dependency graphs">
-                    <circle r="28"/><text text-anchor="middle" y="4">Graph</text>
-                  </g>
-                  <g class="helix-node" data-helix="briefs" transform="translate(522 250)" tabindex="0" role="button" aria-label="Project briefs">
-                    <circle r="28"/><text text-anchor="middle" y="4">Brief</text>
-                  </g>
-                  <g class="helix-node" data-helix="scan" transform="translate(214 348)" tabindex="0" role="button" aria-label="Drive scanning">
-                    <circle r="28"/><text text-anchor="middle" y="4">Scan</text>
-                  </g>
-                  <g class="helix-node" data-helix="discover" transform="translate(426 348)" tabindex="0" role="button" aria-label="Project discovery">
-                    <circle r="28"/><text text-anchor="middle" y="4">Find</text>
+                  <g class="helix-node" data-helix="TestRunner.cs" transform="translate(340 376)" tabindex="0" role="button" aria-label="TestRunner.cs">
+                    <circle r="32"/><text text-anchor="middle" y="4">Tests</text>
+                    <text class="helix-file" text-anchor="middle" y="50">TestRunner.cs</text>
                   </g>
                 </svg>
               </div>
               <div class="helix-detail" id="helix-detail" aria-live="polite">
-                <p class="mono">HELIX DNA</p>
-                <h4>Internal intelligence engine</h4>
-                <p>HELIX DNA began as the project’s early codename. Inside Chris Coder it is the engine for live dependency mapping, file impact analysis, dependency graphs, project briefs, drive scanning, and project discovery.</p>
-                <ul class="chip-row">
-                  <li>Dependency mapping</li>
-                  <li>Impact analysis</li>
-                  <li>Project briefs</li>
-                  <li>Drive scanning</li>
+                <p class="mono">HelixEngine.cs</p>
+                <h4>Blast radius</h4>
+                <p>HELIX DNA maps live dependencies and file impact. This showcase graph uses illustrative workspace files for the documented subsystems.</p>
+                <ul class="chip-row" id="helix-impact">
+                  <li>Upstream in cyan</li>
+                  <li>Downstream impact in red</li>
                 </ul>
               </div>
             </div>
@@ -437,7 +547,8 @@
         <h2 id="workspace-title">A native editing workspace.</h2>
       </div>
       <div class="workspace-grid">
-        <article class="workspace-card spotlight reveal">
+        <article class="workspace-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-ide"/></svg></span>
           <h3>Editor &amp; navigation</h3>
           <ul>
             <li>Source editing and tabs</li>
@@ -449,7 +560,8 @@
             <li>Git workspace and commit review</li>
           </ul>
         </article>
-        <article class="workspace-card spotlight reveal">
+        <article class="workspace-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-lang"/></svg></span>
           <h3>Python, C#, and visual tools</h3>
           <ul>
             <li>Python and C# development</li>
@@ -461,7 +573,8 @@
             <li>Creation Station</li>
           </ul>
         </article>
-        <article class="workspace-card spotlight reveal">
+        <article class="workspace-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-quality"/></svg></span>
           <h3>Testing, profiling, recovery</h3>
           <ul>
             <li>Automated and generated tests</li>
@@ -476,6 +589,32 @@
       </div>
     </section>
 
+    <section class="section wrap" id="timemachine" aria-labelledby="time-title">
+      <div class="section-head reveal">
+        <p class="kicker">Project Time Machine</p>
+        <h2 id="time-title">Inspect a checkpoint without losing memory.</h2>
+        <p class="section-lead">Chris Coder includes checkpoints, recovery, and Project Time Machine. The stops below are illustrative markers for that workflow. The current documented version is v0.2.134.</p>
+      </div>
+      <div class="time-machine glass spotlight reveal">
+        <div class="time-head">
+          <span class="icon-well"><svg class="icon"><use href="#i-time"/></svg></span>
+          <label class="mono" for="time-scrubber">Checkpoint scrubber</label>
+        </div>
+        <input id="time-scrubber" type="range" min="0" max="3" step="1" value="3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+        <div class="time-stops">
+          <button type="button" data-time-stop="0">v0.2.80</button>
+          <button type="button" data-time-stop="1">v0.2.104</button>
+          <button type="button" data-time-stop="2">v0.2.120</button>
+          <button type="button" data-time-stop="3" class="is-active">v0.2.134</button>
+        </div>
+        <div class="time-readout" id="time-readout" aria-live="polite">
+          <p class="mono">v0.2.134 · current documented version</p>
+          <h3>Active Development checkpoint</h3>
+          <p>Recovery can restore project state from a checkpoint. Memory Center keeps owner-confirmed memories available across that inspection.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section wrap" id="learning" aria-labelledby="learning-title">
       <div class="section-head reveal">
         <p class="kicker">Built-In Learning Lab</p>
@@ -483,7 +622,8 @@
         <p class="section-lead">Practical lessons ship with Chris Coder across Python, C#, and visual coding.</p>
       </div>
       <div class="learn-grid">
-        <article class="learn-card spotlight reveal">
+        <article class="learn-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-python"/></svg></span>
           <p class="cap-id mono">Python</p>
           <h3>Language foundations</h3>
           <ul>
@@ -495,7 +635,8 @@
             <li>Debug a Temperature Converter</li>
           </ul>
         </article>
-        <article class="learn-card spotlight reveal">
+        <article class="learn-card glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-csharp"/></svg></span>
           <p class="cap-id mono">C#</p>
           <h3>Methods, state, and motion</h3>
           <ul>
@@ -504,7 +645,8 @@
             <li>Drone Distance</li>
           </ul>
         </article>
-        <article class="learn-card learn-visual spotlight reveal">
+        <article class="learn-card learn-visual glass spotlight reveal">
+          <span class="icon-well"><svg class="icon"><use href="#i-learn"/></svg></span>
           <p class="cap-id mono">Visual coding</p>
           <h3>Lessons in form and motion</h3>
           <div class="lesson-chips" role="list">
@@ -529,7 +671,7 @@
         <p class="kicker">Platform &amp; stack</p>
         <h2 id="platform-title">A native executable, independent local models.</h2>
       </div>
-      <div class="spec-table reveal" role="table" aria-label="Chris Coder platform facts">
+      <div class="spec-table glass reveal" role="table" aria-label="Chris Coder platform facts">
         <div class="spec-row" role="row"><div role="rowheader">Official name</div><div role="cell">Chris Coder</div></div>
         <div class="spec-row" role="row"><div role="rowheader">Credit</div><div role="cell">By Christopher Riley</div></div>
         <div class="spec-row" role="row"><div role="rowheader">Platform</div><div role="cell">Native Windows executable</div></div>
@@ -552,8 +694,11 @@
       </div>
       <p class="footer-meta mono">v0.2.134 · Active Development · Native Windows · WPF · .NET 8</p>
       <p class="footer-note">Showcase for the Chris Coder programming environment. Product facts only.</p>
+      <button class="mini-btn" type="button" data-focus-toggle aria-pressed="false">Toggle focus mode</button>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <div class="cmdk" id="cmdk" hidden>
     <div class="cmdk-backdrop" data-cmdk-close></div>
