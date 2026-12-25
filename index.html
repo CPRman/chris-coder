@@ -86,14 +86,10 @@
       </div>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#purpose">Purpose</a>
         <a href="#compare">Memory</a>
-        <a href="#capabilities">Capabilities</a>
         <a href="#features">Features</a>
-        <a href="#explorer">Explorer</a>
-        <a href="#workspace">Workspace</a>
-        <a href="#shortcuts">Shortcuts</a>
-        <a href="#timemachine">Time Machine</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#builder">Builder</a>
         <a href="#learning">Learning Lab</a>
         <a href="#platform">Platform</a>
       </nav>
@@ -571,6 +567,78 @@
       </div>
     </section>
 
+    <section class="section wrap" id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-head reveal">
+        <p class="kicker">Council X pipeline</p>
+        <h2 id="pipeline-title">Watch a local task move through the real workspace stages.</h2>
+        <p class="section-lead">This animated visualizer is a showcase demo of documented 0.2.134 stages. It is not a live model run.</p>
+      </div>
+      <div class="pipeline glass spotlight reveal" data-pipeline>
+        <div class="pipeline-tasks" role="tablist" aria-label="Pipeline tasks">
+          <button class="pipeline-task is-active" type="button" data-pipeline-task="lock" aria-selected="true">Refactor async lock</button>
+          <button class="pipeline-task" type="button" data-pipeline-task="leak" aria-selected="false">Trace memory leak</button>
+          <button class="pipeline-task" type="button" data-pipeline-task="xaml" aria-selected="false">Generate XAML view</button>
+        </div>
+        <div class="pipeline-track" id="pipeline-track">
+          <button class="pipeline-stage is-active" type="button" data-stage="memory"><span class="mono">01</span><strong>Memory Center</strong></button>
+          <span class="pipeline-wire" aria-hidden="true"></span>
+          <button class="pipeline-stage" type="button" data-stage="helix"><span class="mono">02</span><strong>HELIX DNA</strong></button>
+          <span class="pipeline-wire" aria-hidden="true"></span>
+          <button class="pipeline-stage" type="button" data-stage="ollama"><span class="mono">03</span><strong>Local models</strong></button>
+          <span class="pipeline-wire" aria-hidden="true"></span>
+          <button class="pipeline-stage" type="button" data-stage="relay"><span class="mono">04</span><strong>Council Relay</strong></button>
+          <span class="pipeline-wire" aria-hidden="true"></span>
+          <button class="pipeline-stage" type="button" data-stage="proof"><span class="mono">05</span><strong>Proof Lab</strong></button>
+          <span class="pipeline-wire" aria-hidden="true"></span>
+          <button class="pipeline-stage" type="button" data-stage="checkpoint"><span class="mono">06</span><strong>Checkpoint</strong></button>
+        </div>
+        <div class="pipeline-detail" id="pipeline-detail" aria-live="polite">
+          <p class="mono">Memory Center</p>
+          <h3>Recall the owner-confirmed constraint</h3>
+          <p>Memory Center recalls approved project memories before a local model drafts a change.</p>
+        </div>
+        <button class="mini-btn" type="button" id="pipeline-run">Run Pipeline</button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="builder" aria-labelledby="builder-title">
+      <div class="section-head reveal">
+        <p class="kicker">Visual Builder &amp; XAML Sketch</p>
+        <h2 id="builder-title">Preview a starter window and its XAML side by side.</h2>
+        <p class="section-lead">Visual Builder designs a native WPF or offline website starter. These presets illustrate Ocean, Graphite, and Violet. They are showcase mockups, not live product screenshots.</p>
+      </div>
+      <div class="builder glass spotlight reveal" data-builder>
+        <div class="builder-presets" role="tablist" aria-label="Visual Builder presets">
+          <button class="builder-preset is-active" type="button" data-builder-preset="ocean" aria-selected="true">Ocean Dashboard</button>
+          <button class="builder-preset" type="button" data-builder-preset="graphite" aria-selected="false">Graphite Compact</button>
+          <button class="builder-preset" type="button" data-builder-preset="violet" aria-selected="false">Violet Studio</button>
+        </div>
+        <div class="builder-split">
+          <div class="wpf-mock" id="wpf-mock" data-theme-preview="ocean">
+            <div class="wpf-title"><span></span><span></span><span></span><strong id="wpf-title">Ocean Dashboard</strong></div>
+            <div class="wpf-body">
+              <aside>
+                <b>Memory</b>
+                <b>HELIX</b>
+                <b>Models</b>
+              </aside>
+              <div class="wpf-main">
+                <p class="mono" id="wpf-kicker">Ocean · WPF starter</p>
+                <h3 id="wpf-heading">Project dashboard</h3>
+                <div class="wpf-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <pre class="builder-xaml" id="builder-xaml"><code>&lt;Window Title="Ocean Dashboard" Background="#070d18"&gt;
+  &lt;DockPanel&gt;
+    &lt;StackPanel DockPanel.Dock="Left" Width="120" /&gt;
+    &lt;Grid Margin="16" /&gt;
+  &lt;/DockPanel&gt;
+&lt;/Window&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
     <section class="section wrap" id="workspace" aria-labelledby="workspace-title">
       <div class="section-head reveal">
         <p class="kicker">Native Windows workspace</p>
@@ -702,12 +770,56 @@
             <p id="lesson-label" class="mono">Laser Halo</p>
           </div>
         </article>
-        <article class="learn-card glass spotlight reveal">
+        <article class="learn-card arcade-card glass spotlight reveal" id="arcade">
           <span class="icon-well"><svg class="icon"><use href="#i-learn"/></svg></span>
           <p class="cap-id mono">Auto Game</p>
-          <h3>Neon Drift arcade challenge</h3>
-          <p>Auto Game rolls a playable Neon Drift round. Options include Aurora, Ember, Orchid, or Ocean palettes; 3–5 lanes; Cruise, Fast, or Turbo; Survive, Treasure, or Sprint; Shield, Double points, or Slow time; Straight or Weave; and 1–3 lives. Move with arrows or A / D, pause with Space, and replay with R.</p>
+          <h3>Neon Drift arcade homage</h3>
+          <p>Chris Coder’s Auto Game rolls a playable Neon Drift challenge. This canvas is a self-contained showcase homage: move with arrows or WASD, pause, and reset. It is not the native game window.</p>
+          <div class="arcade" data-arcade>
+            <div class="arcade-hud">
+              <span class="mono" id="arcade-score">Score 0</span>
+              <span class="mono" id="arcade-lives">Lives 3</span>
+            </div>
+            <canvas id="arcade-canvas" width="360" height="420" tabindex="0" aria-label="Playable Neon Drift homage. Use arrow keys or WASD."></canvas>
+            <div class="arcade-controls">
+              <button class="mini-btn" type="button" data-arcade-move="-1" aria-label="Move left">Left</button>
+              <button class="mini-btn" type="button" id="arcade-pause">Pause</button>
+              <button class="mini-btn" type="button" id="arcade-reset">Reset</button>
+              <button class="mini-btn" type="button" data-arcade-move="1" aria-label="Move right">Right</button>
+            </div>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="stack" aria-labelledby="stack-title">
+      <div class="section-head reveal">
+        <p class="kicker">Native Windows architecture</p>
+        <h2 id="stack-title">A layered stack from WPF shell to local hardware.</h2>
+        <p class="section-lead">Click a layer to read its role, then jump to the matching Feature Directory category.</p>
+      </div>
+      <div class="arch-stack glass reveal" data-arch-stack>
+        <button class="arch-layer is-active" type="button" data-arch="shell" data-feature-jump="editor">
+          <span class="mono">01</span><strong>Native WPF Shell</strong><span>Workspace pages, tabs, Theme.xaml chrome</span>
+        </button>
+        <button class="arch-layer" type="button" data-arch="models" data-feature-jump="ai">
+          <span class="mono">02</span><strong>Multi-Model Orchestration</strong><span>Council X, Council Relay, Model Lab, Proof Lab</span>
+        </button>
+        <button class="arch-layer" type="button" data-arch="helix" data-feature-jump="helix">
+          <span class="mono">03</span><strong>HELIX DNA &amp; Memory Center</strong><span>Dependency mapping, file impact, owner-confirmed recall</span>
+        </button>
+        <button class="arch-layer" type="button" data-arch="runtime" data-feature-jump="languages">
+          <span class="mono">04</span><strong>Private local runtime</strong><span>Local models, Python, and .NET 8</span>
+        </button>
+        <button class="arch-layer" type="button" data-arch="hardware" data-feature-jump="telemetry">
+          <span class="mono">05</span><strong>Local Windows hardware</strong><span>CPU, RAM, GPU/VRAM, and storage telemetry</span>
+        </button>
+        <div class="arch-detail" id="arch-detail" aria-live="polite">
+          <p class="mono">Native WPF Shell</p>
+          <h3>The visible Windows workspace</h3>
+          <p>Chris Coder is a native Windows executable built with WPF on .NET 8. The shell hosts Workspace, Projects, AI, Memory, Create, Testing, and Tools.</p>
+          <button class="mini-btn" type="button" id="arch-jump">Open matching features</button>
+        </div>
       </div>
     </section>
 
@@ -746,6 +858,7 @@
     </div>
   </footer>
 
+  <button class="back-top" id="back-top" type="button" hidden>Back to top</button>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <div class="cmdk" id="cmdk" hidden>

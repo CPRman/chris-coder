@@ -580,6 +580,10 @@
     { label: "Jump to Explorer", run: function () { location.hash = "#explorer"; } },
     { label: "Jump to Workspace", run: function () { location.hash = "#workspace"; } },
     { label: "Jump to Learning Lab", run: function () { location.hash = "#learning"; } },
+    { label: "Jump to Council X Pipeline", run: function () { location.hash = "#pipeline"; } },
+    { label: "Jump to Visual Builder", run: function () { location.hash = "#builder"; } },
+    { label: "Jump to Architecture Stack", run: function () { location.hash = "#stack"; } },
+    { label: "Jump to Auto Game", run: function () { location.hash = "#arcade"; } },
     { label: "Jump to Platform", run: function () { location.hash = "#platform"; } },
     { label: "Explorer: Memory Center", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-memory")); } },
     { label: "Explorer: HELIX Dependency Graph", run: function () { location.hash = "#explorer"; activateTab(document.querySelector("#tab-helix")); } },
@@ -908,6 +912,275 @@
       return '<article class="shortcut-item"><strong>' + row[0] + '</strong><div class="shortcut-keys">' +
         row[1].map(function (key) { return "<kbd>" + key + "</kbd>"; }).join("") + "</div></article>";
     }).join("");
+  }
+
+  const pipelineTasks = {
+    lock: {
+      memory: { title: "Recall the owner-confirmed constraint", copy: "Memory Center recalls approved project memories before a local model drafts a change to the async lock." },
+      helix: { title: "Map the lock’s blast radius", copy: "HELIX DNA maps callers, tests, and dependencies around the lock so the refactor stays scoped." },
+      ollama: { title: "Draft with a local model", copy: "The selected private model, qwen3.5:9b-q4_K_M or gpt-oss:20b, drafts the refactor on the machine." },
+      relay: { title: "Challenge the draft", copy: "Council Relay reviews the exact source with a lead model and challenges its claims with the other model." },
+      proof: { title: "Repeat the winning suite", copy: "Proof Lab compares local candidates, shows test evidence, and repeats the winning suite before review." },
+      checkpoint: { title: "Keep a recoverable checkpoint", copy: "Project Time Machine can stage a verified checkpoint so the refactor can be inspected without losing memory." }
+    },
+    leak: {
+      memory: { title: "Recall prior leak findings", copy: "Memory Center keeps rejected approaches and earlier leak notes available for the next investigation." },
+      helix: { title: "Trace file impact", copy: "HELIX file impact traces callers and dependencies of the suspected file on disk." },
+      ollama: { title: "Ask the local model", copy: "A local model can inspect the nearby draft. The request stays on the machine." },
+      relay: { title: "Cross-check the claim", copy: "Council Relay challenges the leak diagnosis with the second local model." },
+      proof: { title: "Confirm with tests", copy: "Proof Lab keeps test evidence in front of the owner before a repair is accepted." },
+      checkpoint: { title: "Checkpoint the investigation", copy: "A checkpoint lets the workspace return to a known state while Memory Center keeps confirmed rules." }
+    },
+    xaml: {
+      memory: { title: "Recall the binding contract", copy: "Memory Center recalls established XAML bindings and owner-confirmed view rules." },
+      helix: { title: "See what the view touches", copy: "HELIX DNA maps the view, code-behind, and related project references." },
+      ollama: { title: "Generate a local draft", copy: "The selected local model drafts the XAML view without leaving the machine." },
+      relay: { title: "Review the generated view", copy: "Council Relay reviews the exact XAML and challenges unsupported claims." },
+      proof: { title: "Hold the draft for review", copy: "Proof Lab keeps the candidate in review until the owner accepts it." },
+      checkpoint: { title: "Save a checkpoint", copy: "A checkpoint records the project state after the reviewed XAML change." }
+    }
+  };
+  const pipelineOrder = ["memory", "helix", "ollama", "relay", "proof", "checkpoint"];
+  const pipelineNames = { memory: "Memory Center", helix: "HELIX DNA", ollama: "Local models", relay: "Council Relay", proof: "Proof Lab", checkpoint: "Checkpoint" };
+  let pipelineTask = "lock";
+  let pipelineStage = "memory";
+  let pipelineTimer = null;
+  function renderPipeline() {
+    const copy = pipelineTasks[pipelineTask][pipelineStage];
+    const detail = document.querySelector("#pipeline-detail");
+    if (detail) detail.innerHTML = '<p class="mono">' + pipelineNames[pipelineStage] + "</p><h3>" + copy.title + "</h3><p>" + copy.copy + "</p>";
+    document.querySelectorAll("[data-pipeline-task]").forEach(function (btn) {
+      const active = btn.getAttribute("data-pipeline-task") === pipelineTask;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-stage]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-stage") === pipelineStage);
+    });
+  }
+  function lightPipeline(upto) {
+    document.querySelectorAll("[data-stage]").forEach(function (btn) {
+      btn.classList.toggle("is-lit", pipelineOrder.indexOf(btn.getAttribute("data-stage")) <= upto);
+    });
+    document.querySelectorAll(".pipeline-wire").forEach(function (wire, i) {
+      wire.classList.toggle("is-lit", i < upto);
+    });
+  }
+  document.querySelectorAll("[data-pipeline-task]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pipelineTask = btn.getAttribute("data-pipeline-task");
+      pipelineStage = "memory";
+      lightPipeline(-1);
+      renderPipeline();
+    });
+  });
+  document.querySelectorAll("[data-stage]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      pipelineStage = btn.getAttribute("data-stage");
+      renderPipeline();
+    });
+  });
+  const pipelineRun = document.querySelector("#pipeline-run");
+  if (pipelineRun) {
+    pipelineRun.addEventListener("click", function () {
+      if (pipelineTimer) window.clearInterval(pipelineTimer);
+      let i = 0;
+      pipelineStage = pipelineOrder[0];
+      lightPipeline(0);
+      renderPipeline();
+      pipelineTimer = window.setInterval(function () {
+        i += 1;
+        if (i >= pipelineOrder.length) {
+          window.clearInterval(pipelineTimer);
+          pipelineTimer = null;
+          return;
+        }
+        pipelineStage = pipelineOrder[i];
+        lightPipeline(i);
+        renderPipeline();
+      }, reduceMotion ? 20 : 700);
+    });
+  }
+  renderPipeline();
+
+  const builderPresets = {
+    ocean: {
+      title: "Ocean Dashboard",
+      kicker: "Ocean · WPF starter",
+      heading: "Project dashboard",
+      xaml: '<Window Title="Ocean Dashboard" Background="#070d18">\n  <DockPanel>\n    <StackPanel DockPanel.Dock="Left" Width="120" />\n    <Grid Margin="16" />\n  </DockPanel>\n</Window>'
+    },
+    graphite: {
+      title: "Graphite Compact",
+      kicker: "Graphite · compact shell",
+      heading: "Compact workspace",
+      xaml: '<Window Title="Graphite Compact" Background="#121417">\n  <DockPanel>\n    <StackPanel DockPanel.Dock="Left" Width="88" />\n    <Grid Margin="10" />\n  </DockPanel>\n</Window>'
+    },
+    violet: {
+      title: "Violet Studio",
+      kicker: "Violet · studio layout",
+      heading: "Studio canvas",
+      xaml: '<Window Title="Violet Studio" Background="#12081f">\n  <DockPanel>\n    <StackPanel DockPanel.Dock="Left" Width="140" />\n    <Grid Margin="18" />\n  </DockPanel>\n</Window>'
+    }
+  };
+  function renderBuilder(key) {
+    const preset = builderPresets[key] || builderPresets.ocean;
+    const mock = document.querySelector("#wpf-mock");
+    if (mock) mock.setAttribute("data-theme-preview", key);
+    const title = document.querySelector("#wpf-title");
+    const kicker = document.querySelector("#wpf-kicker");
+    const heading = document.querySelector("#wpf-heading");
+    const xaml = document.querySelector("#builder-xaml");
+    if (title) title.textContent = preset.title;
+    if (kicker) kicker.textContent = preset.kicker;
+    if (heading) heading.textContent = preset.heading;
+    if (xaml) xaml.innerHTML = "<code>" + preset.xaml.replace(/</g, "&lt;") + "</code>";
+    document.querySelectorAll("[data-builder-preset]").forEach(function (btn) {
+      const active = btn.getAttribute("data-builder-preset") === key;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+  document.querySelectorAll("[data-builder-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderBuilder(btn.getAttribute("data-builder-preset")); });
+  });
+  renderBuilder("ocean");
+
+  const archCopy = {
+    shell: { kicker: "Native WPF Shell", title: "The visible Windows workspace", copy: "Chris Coder is a native Windows executable built with WPF on .NET 8. The shell hosts Workspace, Projects, AI, Memory, Create, Testing, and Tools." },
+    models: { kicker: "Multi-Model Orchestration", title: "Local models, reviewed together", copy: "Council X, Council Relay, Model Lab, Mission Control, and Proof Lab coordinate the private local models qwen3.5:9b-q4_K_M and gpt-oss:20b." },
+    helix: { kicker: "HELIX DNA & Memory Center", title: "Project intelligence and durable recall", copy: "HELIX DNA maps dependencies and file impact. Memory Center keeps owner-confirmed memories, recall, and memory health with the project." },
+    runtime: { kicker: "Private local runtime", title: "Models, Python, and .NET 8", copy: "Local models run independently. Python and C# projects compile and test on the machine, with .NET 8 as the native runtime." },
+    hardware: { kicker: "Local Windows hardware", title: "Telemetry stays on the machine", copy: "Live meters sample CPU, RAM, GPU/VRAM when available, and local storage while the workspace runs." }
+  };
+  let archJump = "editor";
+  function renderArch(key) {
+    const copy = archCopy[key] || archCopy.shell;
+    const detail = document.querySelector("#arch-detail");
+    const layer = document.querySelector('[data-arch="' + key + '"]');
+    if (layer) archJump = layer.getAttribute("data-feature-jump") || "editor";
+    if (detail) {
+      detail.innerHTML = '<p class="mono">' + copy.kicker + "</p><h3>" + copy.title + "</h3><p>" + copy.copy + '</p><button class="mini-btn" type="button" id="arch-jump">Open matching features</button>';
+      const jump = document.querySelector("#arch-jump");
+      if (jump) jump.addEventListener("click", jumpToFeatures);
+    }
+    document.querySelectorAll("[data-arch]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-arch") === key);
+    });
+  }
+  function jumpToFeatures() {
+    featureCat = archJump;
+    if (featureSearch) featureSearch.value = "";
+    filterFeatures();
+    location.hash = "#features";
+  }
+  document.querySelectorAll("[data-arch]").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderArch(btn.getAttribute("data-arch")); });
+  });
+  const archJumpBtn = document.querySelector("#arch-jump");
+  if (archJumpBtn) archJumpBtn.addEventListener("click", jumpToFeatures);
+  renderArch("shell");
+
+  const arcadeCanvas = document.querySelector("#arcade-canvas");
+  if (arcadeCanvas && arcadeCanvas.getContext) {
+    const actx = arcadeCanvas.getContext("2d");
+    const scoreEl = document.querySelector("#arcade-score");
+    const livesEl = document.querySelector("#arcade-lives");
+    const pauseBtn = document.querySelector("#arcade-pause");
+    let lane = 1;
+    let score = 0;
+    let lives = 3;
+    let paused = true;
+    let rocks = [];
+    let tick = 0;
+    function resetArcade() {
+      lane = 1; score = 0; lives = 3; rocks = []; tick = 0; paused = true;
+      if (pauseBtn) pauseBtn.textContent = "Play";
+      drawArcade();
+    }
+    function moveArcade(dir) {
+      lane = Math.max(0, Math.min(2, lane + dir));
+    }
+    function drawArcade() {
+      const w = arcadeCanvas.width;
+      const h = arcadeCanvas.height;
+      actx.fillStyle = "#060d1a";
+      actx.fillRect(0, 0, w, h);
+      actx.strokeStyle = "rgba(110,212,240,0.18)";
+      for (let i = 1; i < 3; i++) {
+        actx.beginPath();
+        actx.moveTo((w / 3) * i, 0);
+        actx.lineTo((w / 3) * i, h);
+        actx.stroke();
+      }
+      rocks.forEach(function (rock) {
+        actx.fillStyle = rock.gem ? "#6ed4f0" : "#ef5d70";
+        actx.beginPath();
+        actx.arc((rock.lane + 0.5) * (w / 3), rock.y, 12, 0, Math.PI * 2);
+        actx.fill();
+      });
+      actx.fillStyle = "#b6f0ff";
+      actx.fillRect((lane + 0.5) * (w / 3) - 16, h - 42, 32, 18);
+      if (scoreEl) scoreEl.textContent = "Score " + score;
+      if (livesEl) livesEl.textContent = "Lives " + lives;
+    }
+    function stepArcade() {
+      if (!paused && lives > 0) {
+        tick += 1;
+        if (tick % 36 === 0) rocks.push({ lane: Math.floor(Math.random() * 3), y: -10, gem: Math.random() > 0.72 });
+        rocks.forEach(function (rock) { rock.y += 4; });
+        rocks = rocks.filter(function (rock) {
+          if (rock.y > arcadeCanvas.height - 48 && rock.lane === lane) {
+            if (rock.gem) score += 10; else { lives -= 1; score = Math.max(0, score - 2); }
+            return false;
+          }
+          if (rock.y > arcadeCanvas.height + 16) {
+            if (!rock.gem) score += 1;
+            return false;
+          }
+          return true;
+        });
+        if (lives <= 0) paused = true;
+      }
+      drawArcade();
+      requestAnimationFrame(stepArcade);
+    }
+    document.querySelectorAll("[data-arcade-move]").forEach(function (btn) {
+      btn.addEventListener("click", function () { moveArcade(Number(btn.getAttribute("data-arcade-move"))); });
+    });
+    if (pauseBtn) pauseBtn.addEventListener("click", function () {
+      if (lives <= 0) resetArcade();
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Play" : "Pause";
+      arcadeCanvas.focus();
+    });
+    const resetBtn = document.querySelector("#arcade-reset");
+    if (resetBtn) resetBtn.addEventListener("click", resetArcade);
+    arcadeCanvas.addEventListener("keydown", function (event) {
+      const key = event.key.toLowerCase();
+      if (key === "arrowleft" || key === "a") { event.preventDefault(); moveArcade(-1); }
+      if (key === "arrowright" || key === "d") { event.preventDefault(); moveArcade(1); }
+      if (key === " " || key === "p") {
+        event.preventDefault();
+        paused = !paused;
+        if (pauseBtn) pauseBtn.textContent = paused ? "Play" : "Pause";
+      }
+      if (key === "r") resetArcade();
+    });
+    resetArcade();
+    if (!reduceMotion) requestAnimationFrame(stepArcade);
+    else drawArcade();
+  }
+
+  const backTop = document.querySelector("#back-top");
+  function updateBackTop() {
+    if (!backTop) return;
+    backTop.hidden = window.scrollY < 480;
+  }
+  if (backTop) {
+    backTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+    window.addEventListener("scroll", updateBackTop, { passive: true });
+    updateBackTop();
   }
 
   const spyLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
