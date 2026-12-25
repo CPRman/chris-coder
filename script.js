@@ -152,18 +152,39 @@
   });
 
   const helixDetail = document.querySelector("#helix-detail");
+  const helixEdges = [
+    ["MainWindow.xaml.cs", "HelixEngine.cs"],
+    ["MainWindow.xaml.cs", "MemoryCenter.cs"],
+    ["HelixEngine.cs", "MemoryCenter.cs"],
+    ["HelixEngine.cs", "OllamaBridge.cs"],
+    ["CouncilRelay.cs", "OllamaBridge.cs"],
+    ["TestRunner.cs", "HelixEngine.cs"],
+    ["TestRunner.cs", "MemoryCenter.cs"]
+  ];
   function activateHelix(node) {
+    const file = node.getAttribute("data-helix");
+    const upstream = helixEdges.filter(function (edge) { return edge[0] === file; }).map(function (edge) { return edge[1]; });
+    const downstream = helixEdges.filter(function (edge) { return edge[1] === file; }).map(function (edge) { return edge[0]; });
     document.querySelectorAll("[data-helix]").forEach(function (item) {
+      const name = item.getAttribute("data-helix");
       item.classList.toggle("is-active", item === node);
+      item.classList.toggle("is-up", upstream.indexOf(name) !== -1);
+      item.classList.toggle("is-down", downstream.indexOf(name) !== -1);
     });
-    const copy = helixCopy[node.getAttribute("data-helix")];
-    if (!copy || !helixDetail) return;
+    document.querySelectorAll("[data-edge]").forEach(function (path) {
+      const edge = path.getAttribute("data-edge").split(">");
+      path.classList.toggle("is-up", edge[0] === file);
+      path.classList.toggle("is-down", edge[1] === file);
+    });
+    if (!helixDetail) return;
     helixDetail.innerHTML =
-      '<p class="mono">' + copy.kicker + "</p><h4>" + copy.title + "</h4><p>" + copy.body + "</p>" +
-      '<ul class="chip-row"><li>Dependency mapping</li><li>Impact analysis</li><li>Project briefs</li><li>Drive scanning</li></ul>';
+      '<p class="mono">' + file + "</p><h4>Blast radius</h4>" +
+      "<p>HELIX DNA maps live dependencies and file impact. This showcase graph uses illustrative workspace files for the documented subsystems.</p>" +
+      '<ul class="chip-row"><li>Upstream: ' + (upstream.join(", ") || "none") + "</li><li>Downstream impact: " + (downstream.join(", ") || "none") + "</li></ul>";
   }
   document.querySelectorAll("[data-helix]").forEach(function (node) {
     node.addEventListener("click", function () { activateHelix(node); });
+    node.addEventListener("mouseenter", function () { activateHelix(node); });
     node.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -171,6 +192,8 @@
       }
     });
   });
+  const defaultHelix = document.querySelector('[data-helix="HelixEngine.cs"]');
+  if (defaultHelix) activateHelix(defaultHelix);
 
   const councilDetail = document.querySelector("#council-detail");
   document.querySelectorAll("[data-workflow]").forEach(function (button) {
@@ -222,36 +245,108 @@
     });
   }
 
-  const compareStage = document.querySelector("#compare-stage");
-  function renderCompare(mode) {
-    if (!compareStage) return;
-    if (mode === "chris") {
-      compareStage.innerHTML = '<ol class="compare-steps"><li><span class="mono">01</span> Requirement established: keep the split editor on F8.</li><li><span class="mono">02</span> Later turn: “Update the workspace shortcuts.”</li><li class="is-good"><span class="mono">03</span> Memory Center recalls the established requirement and keeps F8 in force.</li></ol>';
-    } else {
-      compareStage.innerHTML = '<ol class="compare-steps"><li><span class="mono">01</span> Requirement established: keep the split editor on F8.</li><li><span class="mono">02</span> Later turn: “Update the workspace shortcuts.”</li><li class="is-bad"><span class="mono">03</span> The earlier requirement is forgotten, and the old shortcut bug returns.</li></ol>';
+  const scenarios = {
+    python: {
+      recall: { title: "Keep the public name load_playlist", copy: "Memory Center recalls the owner-confirmed naming convention before a Python rename proceeds.", code: "def load_playlist(path):\n    return read_tracks(path)", tone: "" },
+      conflict: { title: "Conflicting suggestion flagged", copy: "A rename to fetchTracks would break the established public name.", code: "def fetchTracks(path):\n    return read_tracks(path)", tone: "is-conflict" },
+      safe: { title: "Rule-safe change applied", copy: "The internal helper can change. The owner-confirmed public name stays load_playlist.", code: "def load_playlist(path):\n    return read_playlist_tracks(path)", tone: "is-safe" }
+    },
+    xaml: {
+      recall: { title: "Keep the StatusMessage binding", copy: "Memory Center recalls the established XAML binding used by the C# workspace.", code: "<TextBlock Text=\"{Binding StatusMessage}\" />", tone: "" },
+      conflict: { title: "Conflicting suggestion flagged", copy: "Binding to Status would abandon the owner-confirmed StatusMessage contract.", code: "<TextBlock Text=\"{Binding Status}\" />", tone: "is-conflict" },
+      safe: { title: "Rule-safe change applied", copy: "The view can be restyled while the StatusMessage binding stays in force.", code: "<TextBlock Style=\"{StaticResource StatusText}\" Text=\"{Binding StatusMessage}\" />", tone: "is-safe" }
+    },
+    architecture: {
+      recall: { title: "Keep model calls behind OllamaBridge", copy: "Memory Center recalls the architectural rule that local models run independently via Ollama.", code: "ollamaBridge.Generate(prompt);", tone: "" },
+      conflict: { title: "Conflicting suggestion flagged", copy: "Calling a model host directly from the window would bypass the established bridge.", code: "MainWindow.CallModelHost(prompt);", tone: "is-conflict" },
+      safe: { title: "Rule-safe change applied", copy: "The request still goes through OllamaBridge, so the architectural rule remains in force.", code: "ollamaBridge.Generate(prompt, options);", tone: "is-safe" }
+    }
+  };
+  let currentScenario = "python";
+  let currentStep = "recall";
+  let playTimer = null;
+  function renderSim() {
+    const step = scenarios[currentScenario][currentStep];
+    const title = document.querySelector("#sim-title");
+    const copy = document.querySelector("#sim-copy");
+    const code = document.querySelector("#sim-code");
+    if (!title || !copy || !code) return;
+    title.textContent = step.title;
+    copy.textContent = step.copy;
+    code.innerHTML = "<code>" + step.code.replace(/</g, "&lt;") + "</code>";
+    code.classList.toggle("is-conflict", step.tone === "is-conflict");
+    code.classList.toggle("is-safe", step.tone === "is-safe");
+    document.querySelectorAll("[data-rail]").forEach(function (node) {
+      const key = node.getAttribute("data-rail");
+      node.classList.toggle("is-on", key === currentStep && currentStep !== "conflict");
+      node.classList.toggle("is-conflict", key === "conflict" && currentStep === "conflict");
+    });
+    document.querySelectorAll("[data-scenario]").forEach(function (btn) {
+      const active = btn.getAttribute("data-scenario") === currentScenario;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-sim-step]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-sim-step") === currentStep);
+    });
+  }
+  function stopPlay() {
+    if (playTimer) {
+      window.clearInterval(playTimer);
+      playTimer = null;
     }
   }
-  document.querySelectorAll("[data-compare-mode]").forEach(function (btn) {
+  document.querySelectorAll("[data-scenario]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-compare-mode]").forEach(function (item) {
-        const active = item === btn;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-      renderCompare(btn.getAttribute("data-compare-mode"));
+      stopPlay();
+      currentScenario = btn.getAttribute("data-scenario");
+      currentStep = "recall";
+      renderSim();
     });
   });
-
-  const splitPreview = document.querySelector("[data-split-preview]");
-  const splitToggle = document.querySelector("[data-split-toggle]");
-  if (splitPreview && splitToggle) {
-    splitToggle.addEventListener("click", function () {
-      const split = !splitPreview.classList.contains("is-split");
-      splitPreview.classList.toggle("is-split", split);
-      const paneB = splitPreview.querySelector(".split-pane-b");
-      if (paneB) paneB.hidden = !split;
+  document.querySelectorAll("[data-sim-step]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      stopPlay();
+      currentStep = btn.getAttribute("data-sim-step");
+      renderSim();
+    });
+  });
+  const playBtn = document.querySelector("#sim-play");
+  if (playBtn) {
+    playBtn.addEventListener("click", function () {
+      const order = ["recall", "conflict", "safe"];
+      let i = 0;
+      currentStep = order[0];
+      renderSim();
+      if (playTimer) window.clearInterval(playTimer);
+      playTimer = window.setInterval(function () {
+        i += 1;
+        if (i >= order.length) {
+          window.clearInterval(playTimer);
+          playTimer = null;
+          return;
+        }
+        currentStep = order[i];
+        renderSim();
+      }, reduceMotion ? 10 : 900);
     });
   }
+  renderSim();
+
+  const splitPreview = document.querySelector("[data-split-preview]");
+  function setSplit(split) {
+    if (!splitPreview) return;
+    splitPreview.classList.toggle("is-split", split);
+    const paneB = splitPreview.querySelector(".split-pane-b");
+    if (paneB) paneB.hidden = !split;
+  }
+  function toggleSplit() {
+    const split = !(splitPreview && splitPreview.classList.contains("is-split"));
+    setSplit(split);
+    showToast(split ? "Split editor preview on" : "Split editor preview off");
+  }
+  const splitToggle = document.querySelector("[data-split-toggle]");
+  if (splitToggle) splitToggle.addEventListener("click", toggleSplit);
 
   const relay = document.querySelector("[data-relay]");
   if (relay) {
@@ -474,7 +569,8 @@
   const cmdkList = document.querySelector("#cmdk-list");
   const commands = [
     { label: "Jump to Purpose", run: function () { location.hash = "#purpose"; } },
-    { label: "Jump to Compare", run: function () { location.hash = "#compare"; } },
+    { label: "Jump to Memory Simulator", run: function () { location.hash = "#compare"; } },
+    { label: "Jump to Time Machine", run: function () { location.hash = "#timemachine"; } },
     { label: "Jump to Capabilities", run: function () { location.hash = "#capabilities"; } },
     { label: "Jump to Explorer", run: function () { location.hash = "#explorer"; } },
     { label: "Jump to Workspace", run: function () { location.hash = "#workspace"; } },
@@ -545,6 +641,15 @@
     if (event.key === "Escape") {
       setNavOpen(false);
       if (cmdkOpen) closeCmdk();
+      if (document.body.classList.contains("focus-mode")) setFocusMode(false);
+    }
+    if (event.key === "F8") {
+      event.preventDefault();
+      toggleSplit();
+    }
+    if (event.key === "F11") {
+      event.preventDefault();
+      setFocusMode(!document.body.classList.contains("focus-mode"));
     }
     if (!cmdkOpen) return;
     const items = filteredCommands();
@@ -563,4 +668,90 @@
       runCmdk(cmdkIndex);
     }
   });
+
+  const toast = document.querySelector("#toast");
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toast) return;
+    toast.hidden = false;
+    toast.textContent = message;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.hidden = true; }, 1800);
+  }
+
+  function setFocusMode(on) {
+    document.body.classList.toggle("focus-mode", on);
+    document.querySelectorAll("[data-focus-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    showToast(on ? "Focus mode on" : "Focus mode off");
+  }
+  document.querySelectorAll("[data-focus-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setFocusMode(!document.body.classList.contains("focus-mode"));
+    });
+  });
+
+  const timeScrubber = document.querySelector("#time-scrubber");
+  const timeReadout = document.querySelector("#time-readout");
+  const timeStops = [
+    { version: "v0.2.80", title: "Earlier checkpoint", copy: "Inspect an earlier project state. Memory Center keeps owner-confirmed memories available while the checkpoint is reviewed." },
+    { version: "v0.2.104", title: "Recovery checkpoint", copy: "Checkpoints and recovery workflows let the workspace return to a known project state without discarding memory." },
+    { version: "v0.2.120", title: "Later checkpoint", copy: "Batch history and recovery keep the inspection reversible. Persistent memory stays attached to the project." },
+    { version: "v0.2.134", title: "Active Development checkpoint", copy: "The current documented version is v0.2.134. Recovery can restore project state from a checkpoint while Memory Center retains confirmed rules." }
+  ];
+  function renderTime(index) {
+    const stop = timeStops[index] || timeStops[3];
+    if (!timeReadout) return;
+    timeReadout.innerHTML = '<p class="mono">' + stop.version + (stop.version === "v0.2.134" ? " · current documented version" : " · illustrative checkpoint") + "</p><h3>" + stop.title + "</h3><p>" + stop.copy + "</p>";
+    if (timeScrubber) {
+      timeScrubber.value = String(index);
+      timeScrubber.setAttribute("aria-valuenow", String(index));
+    }
+    document.querySelectorAll("[data-time-stop]").forEach(function (btn) {
+      btn.classList.toggle("is-active", Number(btn.getAttribute("data-time-stop")) === index);
+    });
+  }
+  if (timeScrubber) {
+    timeScrubber.addEventListener("input", function () {
+      renderTime(Number(timeScrubber.value));
+    });
+    renderTime(Number(timeScrubber.value));
+  }
+  document.querySelectorAll("[data-time-stop]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderTime(Number(btn.getAttribute("data-time-stop")));
+    });
+  });
+
+  const ideWindow = document.querySelector("[data-ide-window]");
+  if (ideWindow && !reduceMotion && window.innerWidth >= 981) {
+    ideWindow.addEventListener("pointermove", function (event) {
+      const rect = ideWindow.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      ideWindow.style.transform = "perspective(900px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 8) + "deg)";
+    });
+    ideWindow.addEventListener("pointerleave", function () {
+      ideWindow.style.transform = "";
+    });
+  }
+
+  const spyLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+  const spySections = spyLinks.map(function (link) { return document.querySelector(link.getAttribute("href")); }).filter(Boolean);
+  function updateSpy() {
+    const header = document.querySelector(".site-header");
+    const offset = (header ? header.getBoundingClientRect().height : 76) + 48;
+    let current = spySections[0];
+    spySections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= offset) current = section;
+    });
+    spyLinks.forEach(function (link) {
+      link.classList.toggle("is-active", current && link.getAttribute("href") === "#" + current.id);
+    });
+  }
+  window.addEventListener("scroll", updateSpy, { passive: true });
+  window.addEventListener("scrollend", updateSpy);
+  window.addEventListener("hashchange", function () { window.setTimeout(updateSpy, 80); });
+  updateSpy();
 })();
